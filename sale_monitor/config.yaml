@@ -1,0 +1,57 @@
+# 澳洲→东京 回程现金票 sale 监视配置
+
+trip:
+  return_date: "2027-12-28"
+  date_flex_days: 2
+  origin_cities: ["MEL", "SYD", "PER"]
+  origin_names: ["墨尔本", "悉尼", "珀斯", "Melbourne", "Sydney", "Perth"]
+  destination_names: ["东京", "Tokyo", "HND", "NRT", "羽田", "成田"]
+
+# 关键字匹配到且含价格时高亮提醒
+price_patterns:
+  - "\\d{1,3}(?:,\\d{3})+\\s*円"
+  - "AUD\\s*\\d[\\d,]*"
+  - "\\$\\d[\\d,]*"
+
+monitors:
+  ana_timesale:
+    enabled: true
+    url: "https://www.ana.co.jp/ja/jp/international/theme/special_prj/"
+    # 页面内引用的 JS 也会一并检查（含搭乗期/运价）
+    extra_js_prefix: "https://www.ana.co.jp/international/theme/special_prj/js/"
+
+  ana_hello_blue:
+    enabled: true
+    url: "https://www.ana.co.jp/ja/au/plan-book/promotions/hellobluesale/"
+
+  ozbargain_rss:
+    enabled: true
+    url: "https://www.ozbargain.com.au/deals/feed"
+    keywords:
+      - tokyo
+      - japan
+      - ana
+      - qantas
+      - jetstar
+      - melbourne
+      - sydney
+      - perth
+
+  reddit_ozbargain:
+    enabled: true
+    url: "https://www.reddit.com/r/ozbargain/search.rss?q=tokyo+OR+japan+flight&restrict_sr=1&sort=new"
+    keywords:
+      - tokyo
+      - japan
+      - ana
+      - qantas
+      - melbourne
+      - sydney
+
+notifications:
+  desktop: true
+  log_dir: "logs"
+
+schedule:
+  # daemon 模式下的检查间隔（分钟）
+  interval_minutes: 360

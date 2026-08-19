@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+sale_monitor/state.json
+sale_monitor/logs/
+_ana_*.html
+_ana_*.js
+.DS_Store
+Thumbs.db

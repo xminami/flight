@@ -1,0 +1,3773 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>南半球盛夏 · 南岛直飞18日 | 2027-2028</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+SC:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <style>
+    :root {
+      --ocean: #0a1628;
+      --deep: #0f2847;
+      --reef: #00c9a7;
+      --coral: #ff6b4a;
+      --gold: #f4c430;
+      --sand: #f7f3eb;
+      --mist: rgba(255,255,255,0.08);
+      --text: #e8eef5;
+      --muted: #8fa3bc;
+      --kid: #ff9ecf;
+      --kid-bg: rgba(255,158,207,0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Sans SC', sans-serif;
+      background: var(--ocean);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      padding: 4rem 5vw 6rem;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(10,22,40,0.3) 0%, rgba(10,22,40,0.85) 60%, var(--ocean) 100%),
+        url('images/milford-sound.jpg') center/cover no-repeat;
+      transform: scale(1.05);
+      animation: heroZoom 20s ease-in-out infinite alternate;
+    }
+
+    @keyframes heroZoom {
+      from { transform: scale(1.05); }
+      to   { transform: scale(1.12); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--reef);
+      border: 1px solid var(--reef);
+      padding: 0.4rem 1rem;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    .hero h1 {
+      font-family: 'Bebas Neue', 'Noto Sans SC', sans-serif;
+      font-size: clamp(3.5rem, 10vw, 7rem);
+      line-height: 0.95;
+      letter-spacing: 0.02em;
+      animation: fadeUp 0.8s 0.1s ease both;
+    }
+
+    .hero h1 em {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: var(--gold);
+      font-size: 0.55em;
+      display: block;
+      margin-top: 0.2em;
+    }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      color: var(--muted);
+      margin-top: 1.5rem;
+      max-width: 560px;
+      animation: fadeUp 0.8s 0.2s ease both;
+    }
+
+    .plan-banner {
+      background: linear-gradient(90deg, rgba(0,201,167,0.15), rgba(244,196,48,0.12));
+      border-bottom: 1px solid rgba(0,201,167,0.35);
+      padding: 0.85rem 5vw;
+      font-size: 0.88rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .plan-banner strong { color: var(--reef); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Stats ribbon ── */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 0;
+      background: var(--deep);
+      border-top: 1px solid var(--mist);
+      border-bottom: 1px solid var(--mist);
+    }
+
+    .stat {
+      padding: 2rem 2.5vw;
+      text-align: center;
+      border-right: 1px solid var(--mist);
+    }
+
+    .stat:last-child { border-right: none; }
+
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.8rem;
+      color: var(--reef);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      margin-top: 0.4rem;
+    }
+
+    /* ── Sections ── */
+    section {
+      padding: 5rem 5vw;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--coral);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      margin-bottom: 2.5rem;
+      line-height: 1.2;
+    }
+
+    /* ── Route visual ── */
+    .route-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 1.5rem 2rem;
+      background: var(--mist);
+      border-radius: 12px;
+      margin-bottom: 3rem;
+      font-size: 0.95rem;
+    }
+
+    .route-bar span.city {
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .route-bar .arrow {
+      color: var(--reef);
+      font-size: 1.2rem;
+    }
+
+    /* ── Trip maps ── */
+    .map-section {
+      max-width: none;
+      padding: 5rem 0 4rem;
+    }
+
+    .map-section-head {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 5vw 1.5rem;
+    }
+
+    .map-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 5vw 1rem;
+    }
+
+    .map-tab {
+      font-family: 'Noto Sans SC', sans-serif;
+      font-size: 0.82rem;
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--mist);
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .map-tab:hover { border-color: var(--reef); color: var(--text); }
+
+    .map-tab.active {
+      background: var(--reef);
+      border-color: var(--reef);
+      color: var(--ocean);
+      font-weight: 700;
+    }
+
+    #trip-map {
+      height: min(68vh, 580px);
+      width: 100%;
+      background: var(--deep);
+      border-top: 1px solid var(--mist);
+      border-bottom: 1px solid var(--mist);
+    }
+
+    .map-legend {
+      max-width: 1200px;
+      margin: 1.25rem auto 0;
+      padding: 0 5vw;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem 1.5rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .map-legend span { display: inline-flex; align-items: center; gap: 0.4rem; }
+
+    .map-legend i {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .map-legend .lg-main { background: var(--gold); }
+    .map-legend .lg-side { background: var(--reef); }
+    .map-legend .lg-flight { background: var(--coral); width: 18px; height: 3px; border-radius: 2px; }
+    .map-legend .lg-drive { background: var(--kid); width: 18px; height: 3px; border-radius: 2px; }
+
+    .map-place-caption {
+      max-width: 720px;
+      margin: 1.5rem auto 0.6rem;
+      padding: 0 5vw;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .map-place-list {
+      max-width: 720px;
+      margin: 0 auto 0;
+      padding: 0 5vw;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .map-place {
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+      padding: 0.85rem 1rem;
+      background: var(--mist);
+      border-radius: 10px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .map-place:hover { background: rgba(0, 201, 167, 0.15); transform: translateY(-1px); }
+
+    .map-place .mp-num {
+      flex-shrink: 0;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem;
+      color: var(--gold);
+      min-width: 1.5rem;
+    }
+
+    .map-place .mp-side { color: var(--reef); }
+
+    .map-place strong { display: block; color: var(--text); font-size: 0.88rem; }
+
+    .map-place small { color: var(--muted); }
+
+    .leaflet-popup-content-wrapper {
+      background: var(--deep);
+      color: var(--text);
+      border-radius: 10px;
+      border: 1px solid rgba(0, 201, 167, 0.35);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .leaflet-popup-tip { background: var(--deep); }
+
+    .leaflet-popup-content { margin: 0.75rem 1rem; line-height: 1.55; font-size: 0.85rem; }
+
+    .map-popup h4 {
+      font-size: 0.95rem;
+      color: var(--gold);
+      margin-bottom: 0.35rem;
+    }
+
+    .map-popup .mp-date {
+      font-size: 0.75rem;
+      color: var(--reef);
+      margin-bottom: 0.35rem;
+    }
+
+    .map-popup a {
+      color: var(--reef);
+      font-size: 0.78rem;
+      text-decoration: none;
+    }
+
+    .map-popup a:hover { text-decoration: underline; }
+
+    .map-marker {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.85rem;
+      color: var(--ocean);
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+    }
+
+    .map-marker.main { background: var(--gold); width: 28px; height: 28px; }
+    .map-marker.side { background: var(--reef); width: 22px; height: 22px; font-size: 0.7rem; }
+
+    /* ── Budget cards ── */
+    .budget-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .budget-card {
+      background: linear-gradient(135deg, var(--deep) 0%, rgba(15,40,71,0.6) 100%);
+      border: 1px solid var(--mist);
+      border-radius: 16px;
+      padding: 1.75rem;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+
+    .budget-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--reef);
+    }
+
+    .budget-card.highlight {
+      border-color: var(--gold);
+      background: linear-gradient(135deg, rgba(244,196,48,0.12) 0%, var(--deep) 100%);
+    }
+
+    .budget-card h3 {
+      font-size: 0.85rem;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+      margin-bottom: 0.5rem;
+    }
+
+    .budget-card .amount {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.2rem;
+      color: var(--reef);
+      line-height: 1.1;
+    }
+
+    .budget-card.highlight .amount { color: var(--gold); }
+
+    .budget-card p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 0.6rem;
+    }
+
+    .budget-total {
+      text-align: center;
+      padding: 2rem;
+      background: linear-gradient(90deg, var(--coral), var(--gold));
+      border-radius: 16px;
+      color: var(--ocean);
+    }
+
+    .budget-total .label { font-size: 0.85rem; font-weight: 700; letter-spacing: 0.1em; }
+    .budget-total .big {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3.5rem;
+      line-height: 1.1;
+    }
+
+    .fx-box {
+      margin: 0 0 1.75rem;
+      padding: 1.4rem 1.5rem 1.55rem;
+      background:
+        radial-gradient(1200px 180px at 100% -20%, rgba(0, 201, 167, 0.12), transparent 55%),
+        var(--deep);
+      border: 1px solid var(--mist);
+      border-radius: 16px;
+    }
+
+    .fx-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .fx-head h3 {
+      font-size: 0.95rem;
+      color: var(--text);
+      letter-spacing: 0.04em;
+    }
+
+    .fx-meta {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .fx-meta.is-live { color: var(--reef); }
+    .fx-meta.is-fallback { color: var(--gold); }
+
+    .fx-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1rem;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .fx-amount {
+      flex: 1 1 180px;
+      min-width: 160px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      letter-spacing: 0.04em;
+      color: var(--gold);
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid var(--mist);
+      border-radius: 10px;
+      padding: 0.35rem 0.85rem;
+      outline: none;
+    }
+
+    .fx-amount:focus { border-color: var(--reef); }
+
+    .fx-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .fx-chip {
+      font-family: 'Noto Sans SC', sans-serif;
+      font-size: 0.78rem;
+      padding: 0.38rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--mist);
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .fx-chip:hover { border-color: var(--reef); color: var(--text); }
+
+    .fx-chip.is-on {
+      background: var(--reef);
+      border-color: var(--reef);
+      color: var(--ocean);
+      font-weight: 700;
+    }
+
+    .fx-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin: -0.35rem 0 1rem;
+    }
+
+    .fx-preset {
+      font-size: 0.72rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      border: 1px dashed var(--mist);
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .fx-preset:hover { color: var(--gold); border-color: var(--gold); }
+
+    .fx-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 0.65rem;
+    }
+
+    .fx-card {
+      font: inherit;
+      text-align: left;
+      width: 100%;
+      color: inherit;
+      padding: 0.75rem 0.85rem;
+      background: var(--mist);
+      border-radius: 10px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .fx-card:hover { border-color: var(--reef); transform: translateY(-1px); }
+
+    .fx-card .fx-code {
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+    }
+
+    .fx-card .fx-val {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.55rem;
+      color: var(--text);
+      line-height: 1.15;
+      margin-top: 0.15rem;
+    }
+
+    .fx-card .fx-name { font-size: 0.72rem; color: var(--reef); }
+
+    .fx-pair {
+      margin-top: 0.85rem;
+      font-size: 0.75rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ── Flight table ── */
+    .flight-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    .flight-table th {
+      text-align: left;
+      padding: 0.75rem 1rem;
+      color: var(--muted);
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      font-size: 0.75rem;
+      border-bottom: 1px solid var(--mist);
+    }
+
+    .flight-table td {
+      padding: 1rem;
+      border-bottom: 1px solid var(--mist);
+      vertical-align: top;
+    }
+
+    .flight-table tr:hover td { background: var(--mist); }
+
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    .badge-miles { background: rgba(244,196,48,0.2); color: var(--gold); }
+    .badge-cash  { background: rgba(0,201,167,0.15); color: var(--reef); }
+    .badge-night { background: rgba(255,107,74,0.15); color: var(--coral); }
+    .badge-day   { background: rgba(143,163,188,0.15); color: var(--muted); }
+    .badge-plan  { background: rgba(244,196,48,0.25); color: var(--gold); font-weight: 700; }
+    .badge-fallback { background: rgba(143,163,188,0.12); color: var(--muted); }
+    .badge-no    { background: rgba(255,107,74,0.12); color: var(--coral); }
+    .badge-ap    { background: rgba(100,149,237,0.18); color: #8eb4ff; }
+
+    .flight-booking-wrap { margin-top: 2rem; margin-bottom: 2.5rem; }
+    .flight-booking-wrap h3 {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      margin-bottom: 0.5rem;
+    }
+    .booking-priority {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 0.15rem 0.45rem;
+      border-radius: 3px;
+      letter-spacing: 0.04em;
+    }
+    .booking-p0 { background: rgba(255,107,74,0.2); color: var(--coral); }
+    .booking-p1 { background: rgba(244,196,48,0.2); color: var(--gold); }
+    .booking-p2 { background: rgba(143,163,188,0.15); color: var(--muted); }
+    .booking-timeline {
+      margin: 1.25rem 0;
+      padding: 1rem 1.25rem;
+      background: var(--mist);
+      border-radius: 8px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .booking-timeline strong { color: var(--text); }
+
+    .flight-alt-wrap { margin-top: 2.5rem; }
+    .flight-alt-wrap h3 {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      margin-bottom: 0.5rem;
+    }
+    .flight-alt-wrap h4 {
+      font-size: 0.95rem;
+      color: var(--reef);
+      margin: 2rem 0 0.75rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--mist);
+    }
+    .flight-alt-wrap h4:first-of-type { margin-top: 1.25rem; }
+    .flight-alt-intro {
+      color: var(--muted);
+      font-size: 0.85rem;
+      max-width: 720px;
+      line-height: 1.6;
+    }
+    .flight-table tr.row-primary td:first-child { box-shadow: inset 3px 0 0 var(--gold); }
+    .flight-table .alt-note { color: var(--muted); font-size: 0.78rem; display: block; margin-top: 0.25rem; }
+    .iata { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-weight: 700; letter-spacing: 0.04em; color: var(--gold); }
+    .airport-code-legend {
+      color: var(--muted);
+      font-size: 0.82rem;
+      line-height: 1.7;
+      margin: -0.5rem 0 1.25rem;
+    }
+    .airport-code-legend .iata { margin-right: 0.15rem; }
+
+    /* ── Booking hub tabs ── */
+    .booking-hub {
+      margin-top: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--mist);
+    }
+
+    .booking-hub-title {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      margin-bottom: 1rem;
+    }
+
+    .booking-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+      padding: 0.35rem;
+      background: rgba(0,0,0,0.25);
+      border-radius: 12px;
+      border: 1px solid var(--mist);
+    }
+
+    .booking-tab-btn {
+      flex: 1 1 auto;
+      min-width: 5.5rem;
+      padding: 0.65rem 1rem;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .booking-tab-btn:hover { color: var(--text); background: rgba(255,255,255,0.06); }
+
+    .booking-tab-btn.is-active {
+      background: var(--deep);
+      color: var(--reef);
+      box-shadow: 0 2px 12px rgba(0,201,167,0.15);
+    }
+
+    .booking-tab-panel { display: none; }
+    .booking-tab-panel.is-active { display: block; }
+
+    .booking-tab-panel .flight-booking-wrap { margin-top: 0; }
+    .booking-tab-panel .flight-alt-wrap { margin-top: 1.5rem; }
+
+    .card-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+      margin-top: 1rem;
+    }
+
+    @media (max-width: 768px) { .card-split { grid-template-columns: 1fr; } }
+
+    .card-benefit-box {
+      padding: 1.25rem;
+      background: var(--mist);
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .card-benefit-box h4 {
+      font-size: 0.95rem;
+      color: var(--gold);
+      margin: 0 0 0.75rem;
+    }
+
+    .card-benefit-box ul {
+      margin: 0;
+      padding-left: 1.15rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .card-benefit-box li strong { color: var(--text); }
+
+    .hotel-tier {
+      font-size: 0.78rem;
+      color: var(--reef);
+      display: block;
+      margin-top: 0.2rem;
+    }
+
+    .pp-lounge-table .pp-star { color: var(--gold); white-space: nowrap; }
+    .pp-lounge-table .pp-skip { color: var(--coral); font-size: 0.82rem; }
+    .pp-yes { color: var(--reef); font-weight: 600; }
+    .pp-paid { color: var(--gold); font-weight: 600; }
+    .pp-no { color: var(--coral); font-weight: 600; }
+
+    /* ── Region blocks ── */
+    .region {
+      margin-bottom: 5rem;
+    }
+
+    .region-header {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: center;
+      margin-bottom: 2.5rem;
+    }
+
+    @media (max-width: 768px) {
+      .region-header { grid-template-columns: 1fr; }
+    }
+
+    .region-img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 20px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+    }
+
+    .region-intro h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .region-intro .days {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem;
+      color: var(--coral);
+      letter-spacing: 0.1em;
+      margin-bottom: 1rem;
+    }
+
+    .region-intro p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* ── Day cards ── */
+    .days-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .day-card {
+      display: grid;
+      grid-template-columns: 100px 1fr;
+      gap: 1.5rem;
+      background: var(--mist);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid transparent;
+      transition: border-color 0.3s, transform 0.3s;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    .day-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.6s ease, transform 0.6s ease, border-color 0.3s;
+    }
+
+    .day-card:hover {
+      border-color: rgba(0,201,167,0.3);
+      transform: translateX(4px);
+    }
+
+    .day-card.featured {
+      grid-template-columns: 100px 1fr;
+    }
+
+    @media (max-width: 768px) {
+      .day-card, .day-card.featured {
+        grid-template-columns: 1fr;
+      }
+      .day-card-thumb { display: none; }
+    }
+
+    .day-date {
+      padding: 1.5rem 1rem;
+      background: var(--deep);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .day-date .d-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.5rem;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .day-date .d-mon {
+      font-size: 0.75rem;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+
+    .day-body {
+      padding: 1.5rem 1.5rem 1.5rem 0;
+    }
+
+    @media (max-width: 768px) {
+      .day-body { padding: 1.5rem; }
+    }
+
+    .day-body h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    .day-body .location {
+      font-size: 0.78rem;
+      color: var(--reef);
+      letter-spacing: 0.08em;
+      margin-bottom: 0.6rem;
+    }
+
+    .day-body p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .day-body .highlight-text {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .day-card-thumb {
+      overflow: hidden;
+    }
+
+    .day-card-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      min-height: 120px;
+      transition: transform 0.5s;
+    }
+
+    .day-card:hover .day-card-thumb img {
+      transform: scale(1.08);
+    }
+
+    /* ── Milestones ── */
+    .milestones {
+      background: var(--deep);
+      border-radius: 20px;
+      padding: 2.5rem;
+      border: 1px solid var(--mist);
+    }
+
+    .milestone-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .milestone-list li {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      padding: 1rem;
+      background: var(--mist);
+      border-radius: 10px;
+      font-size: 0.9rem;
+    }
+
+    .milestone-list .date-box {
+      flex-shrink: 0;
+      background: var(--coral);
+      color: white;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1rem;
+      padding: 0.4rem 0.75rem;
+      border-radius: 6px;
+      letter-spacing: 0.05em;
+      min-width: 110px;
+      text-align: center;
+    }
+
+    .milestone-list .date-box.gold { background: var(--gold); color: var(--ocean); }
+    .milestone-list .date-box.coral { background: var(--coral); color: var(--ocean); }
+
+    .seat-strategy {
+      margin-top: 1.75rem;
+      padding: 1.5rem 1.75rem;
+      background: rgba(0, 201, 167, 0.08);
+      border: 1px solid rgba(0, 201, 167, 0.35);
+      border-radius: 14px;
+    }
+
+    .seat-strategy h3 {
+      font-size: 1.05rem;
+      color: var(--reef);
+      margin-bottom: 0.75rem;
+      letter-spacing: 0.04em;
+    }
+
+    .seat-strategy p,
+    .seat-strategy li {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .seat-strategy ul {
+      margin: 0.75rem 0 0 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .seat-strategy strong { color: var(--text); }
+
+    .seat-strategy .seat-picks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .seat-pick {
+      background: var(--mist);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      font-size: 0.85rem;
+    }
+
+    .seat-pick .rank {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.35rem;
+    }
+
+    .seat-pick code {
+      font-family: 'Bebas Neue', monospace;
+      font-size: 1.15rem;
+      color: var(--reef);
+      letter-spacing: 0.06em;
+    }
+
+    .seat-strategy .note {
+      margin-top: 1rem;
+      font-size: 0.8rem;
+      opacity: 0.9;
+    }
+
+    .seat-strategy a { color: var(--reef); }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 3rem 5vw;
+      border-top: 1px solid var(--mist);
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    footer strong { color: var(--reef); }
+
+    /* ── Full bleed image break ── */
+    .photo-break {
+      height: 50vh;
+      min-height: 320px;
+      background-attachment: fixed;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .photo-break::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(10,22,40,0.55);
+    }
+
+    .photo-break blockquote {
+      position: relative;
+      z-index: 1;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.4rem, 3vw, 2.2rem);
+      font-style: italic;
+      text-align: center;
+      max-width: 700px;
+      padding: 0 2rem;
+      color: white;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.5);
+    }
+
+    .nav-dots {
+      position: fixed;
+      right: 1.5rem;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      z-index: 100;
+    }
+
+    .nav-dots a {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--muted);
+      opacity: 0.4;
+      transition: all 0.3s;
+    }
+
+    .nav-dots a:hover { opacity: 1; background: var(--reef); transform: scale(1.4); }
+
+    @media (max-width: 768px) { .nav-dots { display: none; } }
+
+    /* ── Business Class ── */
+    .biz-section {
+      background: linear-gradient(135deg, #0d1f3c 0%, #1a1040 50%, var(--ocean) 100%);
+      padding: 5rem 5vw;
+      border-top: 1px solid rgba(244,196,48,0.2);
+      border-bottom: 1px solid rgba(244,196,48,0.2);
+    }
+
+    .biz-inner { max-width: 1200px; margin: 0 auto; }
+
+    .biz-hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 2.5rem;
+      align-items: center;
+      margin-bottom: 3rem;
+    }
+
+    @media (max-width: 900px) { .biz-hero-grid { grid-template-columns: 1fr; } }
+
+    .biz-gallery {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 200px 200px;
+      gap: 0.75rem;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .biz-gallery img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+
+    .biz-gallery img:hover { transform: scale(1.05); }
+
+    .biz-gallery .main {
+      grid-row: span 2;
+    }
+
+    .sg-schedule-wrap {
+      margin-top: 2.5rem;
+      padding: 1.5rem;
+      background: var(--mist);
+      border-radius: 16px;
+      border: 1px solid rgba(45,212,191,0.15);
+    }
+
+    .sg-schedule-wrap h3 {
+      font-size: 1.05rem;
+      color: var(--gold);
+      margin-bottom: 0.35rem;
+    }
+
+    .sg-schedule-wrap .sg-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .sg-schedule-table td:first-child {
+      white-space: nowrap;
+      color: var(--reef);
+      font-weight: 600;
+      font-size: 0.82rem;
+      width: 5.5rem;
+    }
+
+    .sg-hotel-picks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .sg-hotel-picks .biz-feat { margin: 0; }
+
+    .biz-features-block { margin-bottom: 2rem; }
+
+    .biz-features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .biz-feat {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(244,196,48,0.15);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+
+    .biz-feat strong {
+      display: block;
+      color: var(--gold);
+      font-size: 0.95rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .biz-feat span { font-size: 0.85rem; color: var(--muted); }
+
+    /* ── Day trip cards ── */
+    .trips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin-top: 2rem;
+    }
+
+    .trip-card {
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--mist);
+      border: 1px solid transparent;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+
+    .trip-card:hover {
+      border-color: var(--reef);
+      transform: translateY(-3px);
+    }
+
+    .trip-card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+    }
+
+    .trip-card-body { padding: 1.25rem; }
+
+    .trip-card-body h4 {
+      font-size: 1rem;
+      margin-bottom: 0.35rem;
+      color: var(--gold);
+    }
+
+    .trip-meta {
+      font-size: 0.75rem;
+      color: var(--reef);
+      letter-spacing: 0.06em;
+      margin-bottom: 0.5rem;
+    }
+
+    .trip-card-body p { font-size: 0.85rem; color: var(--muted); }
+
+    img { background: var(--deep); }
+
+    /* ── Kid (8yo) ── */
+    .kid-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #fff;
+      background: linear-gradient(135deg, #ff6eb4, #ff9ecf);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      margin: 0.5rem 0 0.35rem;
+    }
+
+    .kid-note {
+      display: block;
+      margin-top: 0.65rem;
+      padding: 0.75rem 1rem;
+      background: var(--kid-bg);
+      border-left: 3px solid var(--kid);
+      border-radius: 0 8px 8px 0;
+      font-size: 0.85rem;
+      color: #ffd6ec;
+    }
+
+    .kid-note strong { color: var(--kid); }
+
+    .kid-section {
+      background: linear-gradient(180deg, rgba(255,110,180,0.06) 0%, var(--ocean) 100%);
+      padding: 5rem 5vw;
+      border-top: 1px solid rgba(255,158,207,0.15);
+    }
+
+    .kid-inner { max-width: 1200px; margin: 0 auto; }
+
+    .kid-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .kid-card {
+      background: var(--mist);
+      border: 1px solid rgba(255,158,207,0.2);
+      border-radius: 16px;
+      padding: 1.25rem;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+
+    .kid-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--kid);
+    }
+
+    .kid-card .emoji { font-size: 2rem; line-height: 1; margin-bottom: 0.5rem; }
+
+    .kid-card h4 {
+      font-size: 0.95rem;
+      color: var(--kid);
+      margin-bottom: 0.35rem;
+    }
+
+    .kid-card p { font-size: 0.82rem; color: var(--muted); }
+
+    .kid-card .when {
+      font-size: 0.72rem;
+      color: var(--reef);
+      margin-top: 0.5rem;
+    }
+
+    .trip-card.kid-fav { border: 1px solid rgba(255,158,207,0.35); }
+    .trip-card.kid-fav .trip-card-body h4::after { content: ' ♡'; color: var(--kid); }
+  </style>
+</head>
+<body>
+
+  <nav class="nav-dots" aria-hidden="true">
+    <a href="#map" title="地图"></a>
+    <a href="#kid-adventures" title="8岁探险"></a>
+    <a href="#business" title="长途飞行"></a>
+    <a href="#budget" title="预算"></a>
+    <a href="#flights" title="航班"></a>
+    <a href="#booking-hub" title="预订"></a>
+    <a href="#nz" title="南岛"></a>
+    <a href="#sydney2" title="黄金海岸"></a>
+    <a href="#sydney-finale" title="悉尼"></a>
+    <a href="#sydney-trips" title="悉尼周边"></a>
+    <a href="#singapore" title="新加坡"></a>
+    <a href="#cairns" title="凯恩斯（备选）"></a>
+    <a href="#book" title="抢票"></a>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="hero-tag">3 人家庭 · 8 岁女孩 · NZ52 Skycouch · 南半球盛夏</div>
+      <h1>
+        南岛 18 日
+        <em>成田直飞基督城</em>
+      </h1>
+      <p class="hero-sub">
+        2027 年 12 月 18 日出发，2028 年 1 月 6 日归来。<br />
+        纽航 Skycouch 直飞基督城 · 南岛跨年 · 黄金海岸 · 悉尼 · <strong style="color:var(--gold)">樟宜停 2 晚回家</strong> —— <strong style="color:var(--kid)">8 岁探险家的南半球暑假</strong>。
+      </p>
+    </div>
+  </header>
+
+  <div class="plan-banner">
+    <strong>方案 F′ · Skycouch 去 · 樟宜回</strong> · NZ52 成田→基督城 → 南岛跨年 → 黄金海岸 → 悉尼 1 晚 → <strong>新加坡 2 晚</strong> → SQ636 回羽田 · 大堡礁仍为备选
+  </div>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-num">18</div>
+      <div class="stat-label">晚酒店</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">5</div>
+      <div class="stat-label">段行程</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">~120K</div>
+      <div class="stat-label">ANA 回程（3人）</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">2</div>
+      <div class="stat-label">次红眼长途</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">12+</div>
+      <div class="stat-label">儿童高光体验</div>
+    </div>
+  </div>
+
+  <!-- LONG-HAUL FLIGHTS -->
+  <section class="biz-section" id="business">
+    <div class="biz-inner">
+      <div class="section-label">Long-Haul · Skycouch 去程 + ANA 回程</div>
+      <div class="section-title" style="margin-bottom:1rem;">成田直飞基督城：经济舱沙发座，不是接驳巴士</div>
+      <p style="color:var(--muted);max-width:780px;margin-bottom:2rem;font-size:0.95rem;">
+        <strong style="color:var(--text)">Skycouch</strong>（日语官网写スカイカウチ，口语常说「スカイコーチ」）是纽航经济舱<strong>一排三座翻成沙发</strong>，家长+8 岁可以躺着睡。
+        去程现金订 <strong style="color:var(--text)">NZ52</strong>（伙伴特典很难加 Skycouch）· 回家 <strong style="color:var(--text)">SQ221 悉尼→樟宜</strong>停 2 晚 · <strong style="color:var(--text)">SQ636</strong> 回羽田走 ANA 特典。
+        税/机票用 <strong style="color:var(--gold)">Amex</strong> 付，触发 3 人旅伤。
+      </p>
+
+      <div class="biz-features-block" style="margin-bottom:2rem;">
+          <div style="font-size:0.75rem;letter-spacing:0.12em;color:var(--reef);margin-bottom:0.75rem;">段 1 · NZ52 · 成田 → 基督城 · 现金 + Skycouch</div>
+          <div class="biz-features">
+            <div class="biz-feat">
+              <strong>🌙 12/18 NZ52 红眼</strong>
+              <span>参考 2026/27 季：<strong>21:40</strong> 成田 T1 → 翌 <strong>12:50</strong> 基督城 · B787-9 V4 · 班期 <strong>二 / 四 / 六</strong> · 12/18 是周六 ✓</span>
+            </div>
+            <div class="biz-feat">
+              <strong>🛋 1 组 Skycouch + 1 座</strong>
+              <span>家长+小孩睡沙发（占 3 座）· 另一位家长普通经济舱。等于 3 人付约 4 座价。官网 <a href="https://www.airnewzealand.co.jp/" target="_blank" rel="noopener" style="color:var(--reef);">airnewzealand.co.jp</a> 选 Economy Skycouch。</span>
+            </div>
+            <div class="biz-feat">
+              <strong>⚠ 2027/12 须确认续航</strong>
+              <span>公开时刻只到 <strong>2027/5/8</strong>。2027/28 南半球夏航季开售后核对 NZ52。若停飞：改 NZ90/98 成田→奥克兰再国内进 CHC（777 上也有 Skycouch）。</span>
+            </div>
+            <div class="biz-feat">
+              <strong>💺 787-9 V4 仍有沙发座</strong>
+              <span>新客舱经济舱 38–42 排 ABC / 37–40 排 HJK 等为 Skycouch。订票时看座位图小图标；该机若无此产品则改 Stretch 或邻座 3+1。</span>
+            </div>
+          </div>
+      </div>
+
+      <div class="biz-features-block">
+          <div style="font-size:0.75rem;letter-spacing:0.12em;color:var(--gold);margin-bottom:0.75rem;">回家 · 樟宜停 2 晚 + SQ636 ANA 特典</div>
+          <div class="biz-features">
+            <div class="biz-feat">
+              <strong>🌆 1/4 SQ221 悉尼→樟宜</strong>
+              <span>考拉上午结束后飞 · 约 <strong>16:25→21:25</strong> · 入关住 Marina Bay。</span>
+            </div>
+            <div class="biz-feat">
+              <strong>🌙 1/6 SQ636 → 1/7 羽田</strong>
+              <span>约 22:50 樟宜 → 翌 06:20 羽田 · ANA 片道特典（日本–新加坡区，比澳新便宜）。</span>
+            </div>
+            <div class="biz-feat">
+              <strong>📅 回程约 355 天前</strong>
+              <span>2028/1/6 出发 → 约 <strong>2027/1/16</strong> ANA 国际特典开放。搜 SQ636，不必再绑 NH880。</span>
+            </div>
+            <div class="biz-feat">
+              <strong>💳 Amex 付 NZ52</strong>
+              <span>现金长途刷 Gold Preferred 即可触发家族旅伤。SQ636 税费也可叠刷。</span>
+            </div>
+          </div>
+      </div>
+      <p style="font-size:0.78rem;color:var(--muted);margin-top:1.5rem;">
+        搜票与里程碑见 <a href="#booking-hub" style="color:var(--reef);">预订中心</a> · <a href="#book" style="color:var(--reef);">抢票日历 ↓</a>
+        · NZ52 时刻以 <a href="https://www.airnewzealand.co.jp/nrt-flights-information" target="_blank" rel="noopener" style="color:var(--reef);">纽航日本站班表</a> / 开票日为准
+      </p>
+    </div>
+  </section>
+
+  <!-- ROUTE + MAP -->
+  <section class="map-section" id="map">
+    <div class="map-section-head">
+      <div class="section-label">Map</div>
+      <div class="section-title">行程位置图 · 点击标记查看详情</div>
+      <div class="route-bar" style="margin-bottom:0;">
+        <span class="city">成田</span>
+        <span class="arrow">→</span>
+        <span class="city">基督城</span>
+        <span class="arrow">→</span>
+        <span class="city">蒂卡波</span>
+        <span class="arrow">→</span>
+        <span class="city">库克山</span>
+        <span class="arrow">→</span>
+        <span class="city">瓦纳卡</span>
+        <span class="arrow">→</span>
+        <span class="city">皇后镇</span>
+        <span class="arrow">→</span>
+        <span class="city">黄金海岸</span>
+        <span class="arrow">→</span>
+        <span class="city">悉尼</span>
+        <span class="arrow">→</span>
+        <span class="city">新加坡</span>
+        <span class="arrow">→</span>
+        <span class="city">东京</span>
+      </div>
+    </div>
+
+    <div class="map-tabs" role="tablist">
+      <button class="map-tab active" type="button" data-map-view="all" role="tab">全程概览</button>
+      <button class="map-tab" type="button" data-map-view="south" role="tab">南岛自驾</button>
+      <button class="map-tab" type="button" data-map-view="goldcoast" role="tab">黄金海岸</button>
+      <button class="map-tab" type="button" data-map-view="sydney" role="tab">悉尼</button>
+      <button class="map-tab" type="button" data-map-view="singapore" role="tab">新加坡回家</button>
+    </div>
+
+    <div id="trip-map" aria-label="交互式行程地图"></div>
+
+    <div class="map-legend">
+      <span><i class="lg-main"></i> 主行程停留点</span>
+      <span><i class="lg-side"></i> 一日游 / 周边</span>
+      <span><i class="lg-flight"></i> 航班</span>
+      <span><i class="lg-drive"></i> 自驾</span>
+      <span style="opacity:0.75;">底图 OpenStreetMap · 需联网加载</span>
+    </div>
+
+    <p class="map-place-caption" id="map-place-caption">按出行日期排列</p>
+    <div class="map-place-list" id="map-place-list"></div>
+  </section>
+
+  <!-- KID ADVENTURES -->
+  <section class="kid-section" id="kid-adventures">
+    <div class="kid-inner">
+      <div class="section-label" style="color:var(--kid)">For Age 8 · 探险家清单</div>
+      <div class="section-title">8 岁女孩 · 必玩高光 TOP 14</div>
+      <p style="color:var(--muted);max-width:640px;">
+        去程直飞南岛，回家在樟宜停 2 晚补 Jewel / 花园。下面按<strong style="color:var(--kid)">兴奋度</strong>排序。
+      </p>
+
+      <div class="kid-grid">
+        <div class="kid-card">
+          <div class="emoji">🛋</div>
+          <h4>纽航 Skycouch 沙发座</h4>
+          <p>一排三座翻成床，家长+8 岁可以躺着飞过夜。比红眼挤经济舱友好太多——这就是改走 NZ52 的理由。</p>
+          <div class="when">12/18 夜 · NRT→CHC</div>
+        </div>
+        <div class="kid-card">
+          <div class="emoji">🏔</div>
+          <h4>南岛从容自驾</h4>
+          <p>午抵基督城，13 晚慢慢开：蓝湖、教堂、库克山、瓦纳卡迷宫、皇后镇。不再午夜落地再赶路。</p>
+          <div class="when">12/19–31</div>
+        </div>
+        <div class="kid-card">
+          <div class="emoji">💧</div>
+          <h4>Jewel 星耀樟宜 · 雨漩涡</h4>
+          <p>回家落地先看全球最大室内瀑布，Canopy 网桥蹦跳。PP 先洗澡再逛。</p>
+          <div class="when">1/4 夜抵达 · 1/5 可再刷</div>
+        </div>
+        <div class="kid-card">
+          <div class="emoji">🌴</div>
+          <h4>滨海湾 Gardens by the Bay</h4>
+          <p>Cloud Forest 室内瀑布 + 超级树灯光秀。回家程从容，不用赶早班机去凯恩斯。</p>
+          <div class="when">1/5 · 新加坡</div>
+        </div>
+        <div class="kid-card">
+          <div class="emoji">🐨</div>
+          <h4>摸考拉 · 喂袋鼠</h4>
+          <p>Featherdale 近距离。NSW 不可抱，官方是摸 + 拍照——仍然超软。</p>
+          <div class="when">1/4 · Featherdale</div>
+        </div>
+        <div class="kid-card">
+          <div class="emoji">🎆</div>
+          <h4>皇后镇湖边跨年</h4>
+          <p>瓦卡蒂普湖岸看小型烟花 + 家庭倒计时——不如悉尼盛大，但不用赶早班机，娃可以睡到自然醒。</p>
+          <div class="when">12/31 夜</div>
+        </div>
+        <div class="kid-card">
+          <div class="emoji">🛷</div>
+          <h4>Queenstown 山顶 Luge</h4>
+          <p>Skyline 缆车上山，<strong>自己开小车</strong>滑下山道——8 岁可玩（需成人同乘）。全 trip 最尖叫项目。</p>
+          <div class="when">12/25 · 圣诞</div>
+        </div>
+        <div class="kid-card">
+          <div class="emoji">🐑</div>
+          <h4>蒸汽船 + 农场</h4>
+          <p>TSS Earnslaw 过湖，羊驼、剪羊毛秀。8 岁喜欢摸动物的那天，比赶国际航班从容。</p>
+          <div class="when">12/27</div>
+        </div>
+        <div class="kid-card">
+          <div class="emoji">🌄</div>
+          <h4>Glenorchy 湖光</h4>
+          <p>皇后镇往北一小时，魔戒取景的湖湾。轻松日，娃可以在石头滩捡石头。</p>
+          <div class="when">12/28</div>
+        </div>
+        <div class="kid-card">
+          <div class="emoji">🎢</div>
+          <h4>Movie World 华纳电影世界</h4>
+          <p>Looney Tunes 区 + 家庭过山车——8 岁比蓝山更兴奋。买 2 日 2 园套票含 Sea World 更划算。</p>
+          <div class="when">1/2</div>
+        </div>
+        <div class="kid-card">
+          <div class="emoji">🐬</div>
+          <h4>Sea World 海洋世界</h4>
+          <p>海豚表演 + 企鹅馆。元旦后玩，不用赶圣诞日晚班国际线。</p>
+          <div class="when">1/3 上午</div>
+        </div>
+        <div class="kid-card">
+          <div class="emoji">⭐</div>
+          <h4>蒂卡波看银河</h4>
+          <p>南半球星空 + 好牧羊人教堂。8 岁对「摘星星」毫无抵抗力。避开平安夜，更好订。</p>
+          <div class="when">12/21 夜</div>
+        </div>
+        <div class="kid-card">
+          <div class="emoji">🦭</div>
+          <h4>Milford 峡湾看海豹</h4>
+          <p>游船穿过瀑布，海豹在岩石上晒太阳打哈欠。带 binoculars 当小小探险家。</p>
+          <div class="when">12/29</div>
+        </div>
+        <div class="kid-card">
+          <div class="emoji">🎡</div>
+          <h4>Luna Park 月神公园</h4>
+          <p>悉尼海港边的复古游乐园，大门笑脸招牌超 iconic。过山车 + 旋转木马，半日够玩。</p>
+          <div class="when">1/5 备选</div>
+        </div>
+        <div class="kid-card">
+          <div class="emoji">🐧</div>
+          <h4>SEA LIFE 水族馆</h4>
+          <p>Darling Harbour 地下隧道，鲨鱼从头顶游过。还有企鹅馆——8 岁女孩通常走不动路。</p>
+          <div class="when">1/5 备选</div>
+        </div>
+        <div class="kid-card">
+          <div class="emoji">🏖</div>
+          <h4>瓦纳卡 · Puzzling World</h4>
+          <p>怪屋 + 迷宫多留 1 天——8 岁可以慢慢玩。</p>
+          <div class="when">12/23–24</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUDGET -->
+  <section id="budget">
+    <div class="section-label">Budget</div>
+    <div class="section-title">预算一览 · 3 人合计（日元）</div>
+    <p style="color:var(--muted);font-size:0.85rem;margin-bottom:1.25rem;">澳新当地消费以澳元结算；规划用下方换算器。出发前再拉一次实时汇率（近年 1 AUD 大约 ¥95–¥105）。</p>
+
+    <div class="fx-box" id="fx">
+      <div class="fx-head">
+        <h3>简易汇率换算 · 本行程货币</h3>
+        <span class="fx-meta" id="fx-meta">正在取汇率…</span>
+      </div>
+      <div class="fx-row">
+        <input class="fx-amount" id="fx-amount" type="number" inputmode="decimal" min="0" step="any" value="10000" aria-label="金额" />
+        <div class="fx-chips" id="fx-chips" role="group" aria-label="原币种"></div>
+      </div>
+      <div class="fx-presets" id="fx-presets"></div>
+      <div class="fx-grid" id="fx-grid"></div>
+      <p class="fx-pair" id="fx-pair"></p>
+    </div>
+
+    <div class="budget-grid">
+      <div class="budget-card highlight">
+        <h3>NZ52 现金 + Skycouch</h3>
+        <div class="amount">¥280,000 – ¥480,000</div>
+        <p>成田→基督城 · 3 人约付 4 座（1 组沙发 + 1 座）· 圣诞旺季波动大 · <strong>Amex</strong> 付触发保险</p>
+      </div>
+      <div class="budget-card">
+        <h3>ANA 回程特典 · SQ636</h3>
+        <div class="amount">约 60,000–90,000 英里</div>
+        <p>樟宜→羽田片道 · 特典エコノミー · 2 大 1 小 · 税费另计 Amex · 比 SYD–HND 省里程</p>
+      </div>
+      <div class="budget-card">
+        <h3>澳新衔接（现金）</h3>
+        <div class="amount">¥80,000 – ¥160,000</div>
+        <p>JQ194 皇后镇→黄金海岸 · JQ419 黄金海岸→悉尼 · 3 人合计</p>
+      </div>
+      <div class="budget-card">
+        <h3>酒店 18 晚</h3>
+        <div class="amount">¥580,000 – ¥900,000</div>
+        <p><strong>不含</strong> 机上 2 晚 · 南岛 13 + 黄金海岸 2 + 悉尼 1 + 新加坡 2</p>
+      </div>
+      <div class="budget-card">
+        <h3>南岛租车 + 油费</h3>
+        <div class="amount">¥100,000 – ¥140,000</div>
+          <p>约 13 天 SUV，CHC 取车 · ZQN 还车（12/19–1/1）</p>
+      </div>
+      <div class="budget-card">
+        <h3>活动 & 餐饮</h3>
+        <div class="amount">¥400,000 – ¥650,000</div>
+        <p>含 Luge、GC 主题乐园套票、Milford、Featherdale 等<strong>儿童门票</strong>（已不含外礁）</p>
+      </div>
+      <div class="budget-card">
+        <h3>签证 & 杂项</h3>
+        <div class="amount">¥140,000 – ¥200,000</div>
+        <p><strong>新西兰 Visitor Visa + 澳洲 Visitor 600</strong>（各 3 人）· 直飞 CHC 不能用「自澳入境 NZeTA」trial · 旅行保险 · 退税</p>
+      </div>
+    </div>
+
+    <details style="margin-top:1.25rem;color:var(--muted);font-size:0.85rem;">
+      <summary style="cursor:pointer;color:var(--reef);font-weight:500;">📋 18 晚酒店明细（不含机上）· 完整清单见 <a href="#booking-hotels" style="color:var(--reef);">预订中心 · 酒店</a></summary>
+      <table style="width:100%;margin-top:0.75rem;border-collapse:collapse;font-size:0.82rem;">
+        <thead>
+          <tr style="border-bottom:1px solid var(--mist);text-align:left;">
+            <th style="padding:0.4rem 0.5rem;color:var(--text);">入住夜</th>
+            <th style="padding:0.4rem 0.5rem;color:var(--text);">地点</th>
+            <th style="padding:0.4rem 0.5rem;color:var(--text);">备注</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td style="padding:0.35rem 0.5rem;">12/19–31</td><td>南岛</td><td>13 晚自驾（19 午抵 CHC 当天取车）+ <strong>12/31 皇后镇跨年</strong></td></tr>
+          <tr><td style="padding:0.35rem 0.5rem;">1/1–2</td><td>黄金海岸</td><td>2 晚 · 1/1 午后自皇后镇直飞 · 2 Movie World · 3 Sea World 后飞悉尼</td></tr>
+          <tr><td style="padding:0.35rem 0.5rem;">1/3</td><td>悉尼</td><td>1 晚 · 1/3 自黄金海岸飞入 · 1/4 考拉后飞樟宜</td></tr>
+          <tr><td style="padding:0.35rem 0.5rem;">1/4–5</td><td>新加坡</td><td>2 晚 · Marina Bay · 回家停</td></tr>
+          <tr style="border-top:1px solid var(--mist);"><td style="padding:0.5rem 0.5rem;color:var(--coral);">12/18–19</td><td colspan="2">NZ52 红眼 + Skycouch · <strong style="color:var(--text);">睡飞机，不计酒店</strong></td></tr>
+          <tr><td style="padding:0.35rem 0.5rem;color:var(--coral);">1/6–7</td><td colspan="2">SQ636 红眼樟宜→羽田 · <strong style="color:var(--text);">睡飞机，不计酒店</strong></td></tr>
+        </tbody>
+      </table>
+    </details>
+
+    <div class="budget-total">
+      <div class="label">现金部分预估合计（日元）</div>
+      <div class="big">¥1,580,000 – ¥2,530,000</div>
+      <div style="margin-top:0.5rem;font-size:0.9rem;opacity:0.85;">约合 AUD 15,800 – 25,300 · + ANA 回程 SQ636 · NZ52 Skycouch 现金已计入</div>
+    </div>
+  </section>
+
+  <!-- FLIGHTS -->
+  <section id="flights">
+    <div class="section-label">Flights</div>
+    <div class="section-title">航班时刻表</div>
+    <p style="color:var(--muted);margin-bottom:1.5rem;font-size:0.9rem;">方案 F · NZ52 Skycouch 直飞基督城 · <a href="#booking-flights" style="color:var(--reef);">预订中心 ↓</a></p>
+    <p class="airport-code-legend">
+      机场三字码：
+      <span class="iata">NRT</span> 成田 ·
+      <span class="iata">HND</span> 羽田 ·
+      <span class="iata">CHC</span> 基督城 ·
+      <span class="iata">ZQN</span> 皇后镇 ·
+      <span class="iata">OOL</span> 黄金海岸 ·
+      <span class="iata">SYD</span> 悉尼 ·
+      <span class="iata">BNE</span> 布里斯班 ·
+      <span class="iata">AKL</span> 奥克兰 ·
+      <span class="iata">SIN</span> 樟宜 ·
+      <span class="iata">CNS</span> 凯恩斯（仅备选）
+    </p>
+
+    <table class="flight-table">
+      <thead>
+        <tr>
+          <th>日期</th>
+          <th>航班</th>
+          <th>路线</th>
+          <th>时刻</th>
+          <th>类型</th>
+          <th>订法</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>12/18→19</strong></td>
+          <td>NZ52</td>
+          <td>成田 <span class="iata">NRT</span> → 基督城 <span class="iata">CHC</span> ✈ 直飞</td>
+          <td>21:40 → 翌 12:50</td>
+          <td><span class="badge badge-night">红眼</span> <span class="badge badge-cash">现金 · Skycouch</span></td>
+          <td>票 A · 二/四/六 · 须确认 2027/28 季</td>
+        </tr>
+        <tr>
+          <td colspan="6" style="font-size:0.82rem;color:var(--muted);padding:0.5rem 0;">— 南岛自驾 12/19–1/1 · CHC 取车 · ZQN 还车 —</td>
+        </tr>
+        <tr>
+          <td><strong>1/1</strong></td>
+          <td>JQ194</td>
+          <td>皇后镇 <span class="iata">ZQN</span> → 黄金海岸 <span class="iata">OOL</span> ✈ 直飞</td>
+          <td>约 12:40 → 13:55</td>
+          <td><span class="badge badge-day">白天</span> <span class="badge badge-cash">现金</span></td>
+          <td>票 B · 一/二/四/六 · 元旦周六 ✓ · 纽站订</td>
+        </tr>
+        <tr>
+          <td><strong>1/3</strong></td>
+          <td>JQ419</td>
+          <td>黄金海岸 <span class="iata">OOL</span> → 悉尼 <span class="iata">SYD</span></td>
+          <td>约 15:00–17:00</td>
+          <td><span class="badge badge-day">白天</span> <span class="badge badge-cash">现金</span></td>
+          <td>票 C · 澳国内 · 上午 Sea World 后飞</td>
+        </tr>
+        <tr>
+          <td><strong>1/4</strong></td>
+          <td>SQ221</td>
+          <td>悉尼 <span class="iata">SYD</span> → 新加坡 <span class="iata">SIN</span></td>
+          <td>约 16:25 → 21:25</td>
+          <td><span class="badge badge-day">白天</span> <span class="badge badge-cash">现金 / ANA</span></td>
+          <td>票 D · Featherdale 后飞 · 时刻以开票日为准</td>
+        </tr>
+        <tr>
+          <td><strong>1/6→7</strong></td>
+          <td>SQ636</td>
+          <td>新加坡 <span class="iata">SIN</span> → 羽田 <span class="iata">HND</span></td>
+          <td>约 22:50 → 翌 06:20</td>
+          <td><span class="badge badge-night">红眼</span> <span class="badge badge-miles">ANA特典</span></td>
+          <td>票 E · 伙伴 SQ · 与旧 SQ635 对飞</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="booking-hub" id="booking-hub">
+      <h3 class="booking-hub-title">📋 预订中心</h3>
+      <div class="booking-tabs" role="tablist" aria-label="预订分类">
+        <button type="button" class="booking-tab-btn is-active" role="tab" aria-selected="true" data-tab="flights" id="tab-btn-flights">✈ 机票</button>
+        <button type="button" class="booking-tab-btn" role="tab" aria-selected="false" data-tab="hotels" id="tab-btn-hotels">🏨 酒店</button>
+        <button type="button" class="booking-tab-btn" role="tab" aria-selected="false" data-tab="parks" id="tab-btn-parks">🎫 公园 · 景点</button>
+        <button type="button" class="booking-tab-btn" role="tab" aria-selected="false" data-tab="cards" id="tab-btn-cards">💳 信用卡</button>
+        <button type="button" class="booking-tab-btn" role="tab" aria-selected="false" data-tab="misc" id="tab-btn-misc">📄 签证 · 杂项</button>
+      </div>
+
+      <div class="booking-tab-panel is-active" id="booking-flights" role="tabpanel" aria-labelledby="tab-btn-flights">
+
+    <div class="flight-booking-wrap" id="flight-booking">
+      <h3>🎫 购票清单 · 3 人</h3>
+      <p class="flight-alt-intro">
+        共 <strong style="color:var(--text)">5 张票</strong>（NZ52 Skycouch + JQ×2 + SQ 悉尼→樟宜 + ANA 樟宜→羽田）。
+        去程<strong>不要</strong>用 ANA 伙伴换 NZ——特典票很难加 Skycouch。
+        新加坡改<strong>回家停 2 晚</strong>，不再去凯恩斯。
+      </p>
+
+      <table class="flight-table">
+        <thead>
+          <tr>
+            <th style="width:2rem;">✓</th>
+            <th>票</th>
+            <th>优先级</th>
+            <th>路线 / 日期</th>
+            <th>航班</th>
+            <th>订法 / 卡</th>
+            <th>何时买</th>
+            <th>备注</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-primary">
+            <td><input type="checkbox" aria-label="票 A 已订" /></td>
+            <td><strong>票 A</strong></td>
+            <td><span class="booking-priority booking-p0">P0</span></td>
+            <td><span class="iata">NRT</span> → <span class="iata">CHC</span><br /><span class="alt-note">12/18（六）夜</span></td>
+            <td>NZ52 + <strong>Skycouch</strong></td>
+            <td><strong>现金</strong> · airnewzealand.co.jp<br /><strong>Amex</strong> 付</td>
+            <td><strong>2027/28 季开售即订</strong><br />先确认续航 NZ52</td>
+            <td>1 组 Skycouch（家长+小孩）+ 1 普通经济舱 · 触发旅伤 · 时刻参考 21:40→翌 12:50</td>
+          </tr>
+          <tr class="row-primary">
+            <td><input type="checkbox" aria-label="票 B 已订" /></td>
+            <td><strong>票 B</strong></td>
+            <td><span class="booking-priority booking-p0">P0</span></td>
+            <td>皇后镇 <span class="iata">ZQN</span> → 黄金海岸 <span class="iata">OOL</span><br /><span class="alt-note">1/1（六）</span></td>
+            <td>JQ194</td>
+            <td><strong>现金</strong> · jetstar.com <strong>NZ 站</strong><br /><strong>Olive / 借记</strong></td>
+            <td><strong>2027/2 上旬</strong><br />出发前约 330 天</td>
+            <td>一/二/四/六 · 元旦周六有班 · 跨年后勿赶早机 · <a href="#jq-deals" style="color:var(--reef);">JQ 优惠 ↓</a></td>
+          </tr>
+          <tr class="row-primary">
+            <td><input type="checkbox" aria-label="票 C 已订" /></td>
+            <td><strong>票 C</strong></td>
+            <td><span class="booking-priority booking-p1">P1</span></td>
+            <td>黄金海岸 <span class="iata">OOL</span> → 悉尼 <span class="iata">SYD</span><br /><span class="alt-note">1/3（一）</span></td>
+            <td>JQ419 / VA / QF</td>
+            <td><strong>现金</strong> · jetstar.com/au<br /><strong>Olive / 借记</strong></td>
+            <td><strong>2027/2 上旬</strong><br />与票 B 同期</td>
+            <td>澳国内 · 午后班，给上午 Sea World 留时间 · 每日多班好补</td>
+          </tr>
+          <tr class="row-primary">
+            <td><input type="checkbox" aria-label="票 D 已订" /></td>
+            <td><strong>票 D</strong></td>
+            <td><span class="booking-priority booking-p1">P1</span></td>
+            <td>悉尼 <span class="iata">SYD</span> → 新加坡 <span class="iata">SIN</span><br /><span class="alt-note">1/4（二）下午</span></td>
+            <td>SQ221</td>
+            <td><strong>现金</strong> · singaporeair.com<br />或 ANA 伙伴 · <strong>Olive / Amex</strong></td>
+            <td>与票 E 同期<br />或拼一张 SQ 经停</td>
+            <td>考拉上午结束后飞 · 约 16:25→21:25 · 入关取行李住 Marina Bay</td>
+          </tr>
+          <tr class="row-primary">
+            <td><input type="checkbox" aria-label="票 E 已订" /></td>
+            <td><strong>票 E</strong></td>
+            <td><span class="booking-priority booking-p0">P0</span></td>
+            <td>新加坡 <span class="iata">SIN</span> → 羽田 <span class="iata">HND</span><br /><span class="alt-note">1/6（四）红眼</span></td>
+            <td>SQ636</td>
+            <td><strong>ANA 里程</strong> · 官网片道<br />税 <strong>Amex</strong> 付</td>
+            <td><strong>约 2027/1/16</strong><br />355 天前 09:00 JST</td>
+            <td>日本–新加坡区比澳新便宜 · 3 人常见约 60–90K · 特典エコノミー</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="booking-timeline">
+        <strong>建议订票顺序</strong><br />
+        ① <strong>先盯纽航 2027/28 夏航季</strong>：NRT–CHC 是否续飞 NZ52 · 开售即订票 A + Skycouch（Amex）<br />
+        ② <strong>约 2027/1/16 09:00</strong> ANA 片道 SQ636 樟宜→羽田（票 E）<br />
+        ③ <strong>2027/2 上旬</strong> 锁 JQ194 + JQ419（票 B、C）+ SQ221 悉尼→樟宜（票 D）<br />
+        ④ <strong>2027/5</strong> 新西兰 Visitor Visa + 澳洲 Visitor 600（各 3 人）<br />
+        ⑤ <strong>2027/3–4</strong> 锁皇后镇 12/31 · <strong>2027/10</strong> 其余酒店
+      </div>
+
+      <details style="margin-top:1rem;color:var(--muted);font-size:0.85rem;">
+        <summary style="cursor:pointer;color:var(--reef);font-weight:500;">🛋 票 A · Skycouch 怎么订（不是接驳巴士）</summary>
+        <ol style="margin:0.75rem 0 0 1.25rem;line-height:1.8;color:var(--muted);">
+          <li>打开 <a href="https://www.airnewzealand.co.jp/" target="_blank" rel="noopener" style="color:var(--reef);">airnewzealand.co.jp</a> → 单程 成田 <span class="iata">NRT</span> → 基督城 <span class="iata">CHC</span> · 2027/12/18 · 2 成人 + 1 儿童</li>
+          <li>选 <strong>NZ52</strong>（B787-9）经济舱 → 加购 <strong>Economy Skycouch</strong>：给「一位家长 + 8 岁」占一排三座沙发</li>
+          <li>另一位家长选邻近普通经济舱（或 Economy Stretch）· 座位图上看沙发图标（787-9 V4：约 38–42 排 ABC / 37–40 排 HJK）</li>
+          <li>Checkout 用 <strong>Amex Gold Preferred</strong> · 带护照名与在留卡一致</li>
+          <li>若该航班无 Skycouch：改订邻座 3+1，或改 NZ90/98 成田→奥克兰（777 / 787 上也有沙发）再国内进 CHC</li>
+          <li>公开班表目前只到 2027/5 · <strong>2027/12 出行必须等 2027/28 季公布后再付钱</strong></li>
+        </ol>
+      </details>
+
+      <details style="margin-top:0.75rem;color:var(--muted);font-size:0.85rem;">
+        <summary style="cursor:pointer;color:var(--gold);font-weight:500;">↩ 备选 · NZ52 停飞或无沙发座</summary>
+        <ol style="margin:0.75rem 0 0 1.25rem;line-height:1.8;color:var(--muted);">
+          <li>NZ90 / NZ98 成田→奥克兰（几乎每日）+ NZ 国内 AKL→CHC，当天或次日到</li>
+          <li>ANA 伙伴特典换 NZ 经济舱：能省现金，但 <strong>通常不能加 Skycouch</strong></li>
+          <li>旧方案 E′（SQ 新加坡 + 凯恩斯 + JQ187 进 CHC）见页面下方备选章节</li>
+        </ol>
+      </details>
+
+      <h4 id="jq-deals" style="font-size:0.95rem;color:var(--reef);margin:1.75rem 0 0.75rem;padding-bottom:0.35rem;border-bottom:1px solid var(--mist);">✈ Jetstar 优惠打法（票 B / C / D）</h4>
+      <p class="flight-alt-intro">
+        捷星<strong>几乎不用折扣码</strong>（第三方网站上的 code 多半无效）。
+        这两段是 <strong>1/1 ZQN→OOL、1/3 OOL→SYD</strong>——新年旺季，<strong>sale 通常排除这些日期</strong>。能省的是：官网直订、行李、支付手续费、儿童票。
+        票 B 皇后镇出发走 <strong>NZ 站</strong>；票 C 黄金海岸出发走 <strong>AU 站</strong>。
+      </p>
+      <table class="flight-table">
+        <thead>
+          <tr><th>方法</th><th>能省什么</th><th>本行程怎么用</th></tr>
+        </thead>
+        <tbody>
+          <tr class="row-primary">
+            <td><strong>班期一开就锁</strong></td>
+            <td>旺季越晚越贵 · sale 覆盖不到 12/23、1/1</td>
+            <td>JQ 约提前 <strong>330 天 / 11 个月</strong>开售：<strong>JQ194 ≈ 2027/2 上旬</strong>（1/1 出发）· <strong>JQ419 ≈ 2027/2 上旬</strong>（1/3）<br />
+              开售当天锁 · <strong>不要等到 2027/9</strong>
+              票 B 订 <a href="https://www.jetstar.com/nz/en" target="_blank" rel="noopener" style="color:var(--reef);">jetstar.com/nz</a> · 票 C 订 <a href="https://www.jetstar.com/au/en" target="_blank" rel="noopener" style="color:var(--reef);">jetstar.com/au</a> · 订阅 <a href="https://www.jetstar.com/au/en/jetmail" target="_blank" rel="noopener" style="color:var(--reef);">Jetmail</a></td>
+          </tr>
+          <tr class="row-primary">
+            <td><strong>官网直订 · 分三张票</strong></td>
+            <td>避开 OTA 加价 · 支付费按「第一段出发国」计</td>
+            <td>票 B（纽出发）走 NZ 站 NZD · 票 C（澳出发）走 AU 站 AUD<br />
+              <strong>不要把 JQ194 和 JQ419 拼成一张</strong>——纽出发刷卡费更高（Amex 约 1.85%）</td>
+          </tr>
+          <tr>
+            <td><strong>支付手续费</strong></td>
+            <td>AU 站：PayID / 礼品卡 <strong>0%</strong> · Visa 借记约 0.36% · Amex / Visa 信用卡约 <strong>1.06%</strong><br />
+              NZ 站信用卡约 <strong>1.85%</strong></td>
+            <td>NZ52 已刷 Amex → <strong>旅伤已触发</strong>，JQ 不必再刷 Amex<br />
+              日本居民通常用不了 PayID · 选手续费最低的 Visa 借记 / Olive<br />
+              若只为积分再刷 Amex，约多付 1%</td>
+          </tr>
+          <tr>
+            <td><strong>Club Jetstar</strong>（AU 站约 AUD 65/年）</td>
+            <td>会员价（日历紫标）+ 行李/选座约 20% off · 须登录后订</td>
+            <td>先搜 1/1、1/3 有没有紫标会员价<br />
+              <strong>有</strong>：1 人入会即可带全家（须会员本人在订单上）· 3 人×行李很可能回本<br />
+              <strong>没有</strong>：旺季常无会员价，不必入会<br />
+              日本站 Club 只管 GK，对 JQ194/419 <strong>没用</strong></td>
+          </tr>
+          <tr>
+            <td><strong>行李一次买齐</strong></td>
+            <td>网上 20kg 远低于机场现买</td>
+            <td>Starter 不含托运 · 跨塔斯曼 3 人各买 20kg（或合买够用）<br />
+              先比 Starter+行李 vs Plus 包 · 机场现买最贵</td>
+          </tr>
+          <tr>
+            <td><strong>儿童票 2–11 岁</strong></td>
+            <td>8 岁走 Child fare，通常略低于成人</td>
+            <td>订票选 2 成人 + 1 儿童 · 不选婴儿票（须占座）</td>
+          </tr>
+          <tr>
+            <td>Qantas 积分</td>
+            <td>JQ 可累积澳航积分（不多）</td>
+            <td>有 Qantas FF 号就填上 · 别为了积分改走贵渠道</td>
+          </tr>
+          <tr>
+            <td>FareCredit / 改期</td>
+            <td>可取消换券（另付）</td>
+            <td>仅当 JQ194 / JQ419 日期可能变时考虑 · 旺季改期费高，日期定了就 Starter</td>
+          </tr>
+          <tr>
+            <td>假折扣码 / 日本捷星卡</td>
+            <td>—</td>
+            <td><span class="pp-skip">第三方 promo code 多半无效 · オリコ捷星卡只管日本 GK 线</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="booking-timeline" style="margin-top:1rem;">
+        <strong>本行程结论</strong><br />
+        ① 最大优惠 = <strong>开售当天订</strong>：JQ194 / JQ419 ≈ 2027/2 上旬 · 别等新年 sale<br />
+        ② 两张票分开订 · 票 B 走 NZ 站、票 C 走 AU 站<br />
+        ③ 保险已由 NZ52 触发 → JQ 用低手续费卡；行李网上买<br />
+        ④ 搜价时登录看有无 Club 紫标，再决定要不要 AUD 65 入会
+      </div>
+    </div>
+
+    <div class="flight-alt-wrap" id="flight-alts">
+      <h3>备选航班一览</h3>
+      <p class="flight-alt-intro">
+        下表按航段列出<strong style="color:var(--text)">首选（方案 F）</strong>与可替换航班。
+        NZ52 参考 2026/27 季（二/四/六 21:40→翌 12:50），<strong>2027/12 以 2027/28 夏航季开售为准</strong>。
+        JQ194 ≈ 2027/2 上旬开售。
+      </p>
+
+      <h4>① 成田 <span class="iata">NRT</span> → 基督城 <span class="iata">CHC</span> · NZ52 Skycouch（首选）</h4>
+      <table class="flight-table">
+        <thead>
+          <tr><th>优先级</th><th>航班</th><th>路线</th><th>典型时刻</th><th>说明</th></tr>
+        </thead>
+        <tbody>
+          <tr class="row-primary">
+            <td><span class="badge badge-plan">首选</span></td>
+            <td><strong>NZ52</strong></td>
+            <td>成田 <span class="iata">NRT</span> → 基督城 <span class="iata">CHC</span> 直飞</td>
+            <td>21:40 → 翌 12:50 · <strong>12/18（六）</strong></td>
+            <td>B787-9 V4 · 现金 + Skycouch · 公开班期到 2027/5/8，须确认下一季续航</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-fallback">备选</span></td>
+            <td><strong>NZ90 / NZ98</strong> + 国内</td>
+            <td>成田 → 奥克兰 → 基督城</td>
+            <td>几乎每日红眼 + 次日国内</td>
+            <td>NZ52 停飞或无沙发座时 · 777/787 上也有 Skycouch · 南岛少半天</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-fallback">备选</span></td>
+            <td>ANA 伙伴特典换 NZ</td>
+            <td>同上</td>
+            <td>—</td>
+            <td>能省现金，但<strong>通常不能加 Skycouch</strong> · 本方案不推荐</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h4>② 皇后镇 <span class="iata">ZQN</span> → 黄金海岸 <span class="iata">OOL</span> · 1/1</h4>
+      <table class="flight-table">
+        <thead>
+          <tr><th>优先级</th><th>航班</th><th>路线</th><th>典型时刻</th><th>说明</th></tr>
+        </thead>
+        <tbody>
+          <tr class="row-primary">
+            <td><span class="badge badge-plan">首选</span></td>
+            <td><strong>JQ194</strong></td>
+            <td>皇后镇 → 黄金海岸 直飞</td>
+            <td>约 12:40 → 13:55 · <strong>1/1（六）</strong></td>
+            <td>一/二/四/六 · 纽站订 · 跨年后不要选清晨班</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-fallback">备选</span></td>
+            <td><strong>JQ194</strong> 改 1/2</td>
+            <td>同上</td>
+            <td>周日若有班则核时刻</td>
+            <td>南岛多 1 晚、黄金海岸少 1 晚或压缩悉尼</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-fallback">备选</span></td>
+            <td>JQ / QF 经 SYD 或 AKL</td>
+            <td>皇后镇 → 中转 → 黄金海岸</td>
+            <td>全日</td>
+            <td>直飞售罄时 · 多 1 段</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h4>③ 黄金海岸 <span class="iata">OOL</span> → 悉尼 <span class="iata">SYD</span> · 1/3</h4>
+      <table class="flight-table">
+        <thead>
+          <tr><th>优先级</th><th>航班</th><th>路线</th><th>典型时刻</th><th>说明</th></tr>
+        </thead>
+        <tbody>
+          <tr class="row-primary">
+            <td><span class="badge badge-plan">首选</span></td>
+            <td><strong>JQ419</strong></td>
+            <td>黄金海岸 → 悉尼</td>
+            <td>午后（约 15:00–17:00）· <strong>1/3（一）</strong></td>
+            <td>给上午 Sea World 留时间 · AU 站 · 每日多班</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-fallback">备选</span></td>
+            <td>VA / QF 同航线</td>
+            <td>同上</td>
+            <td>全日多班</td>
+            <td>JQ 售罄或想托运行李包更好时</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h4>④ 悉尼 <span class="iata">SYD</span> → 新加坡 <span class="iata">SIN</span> → 羽田 <span class="iata">HND</span></h4>
+      <table class="flight-table">
+        <thead>
+          <tr><th>优先级</th><th>航班</th><th>路线</th><th>典型时刻</th><th>说明</th></tr>
+        </thead>
+        <tbody>
+          <tr class="row-primary">
+            <td><span class="badge badge-plan">首选</span></td>
+            <td><strong>SQ221</strong></td>
+            <td>悉尼 → 樟宜 · <strong>1/4</strong></td>
+            <td>约 16:25 → 21:25</td>
+            <td>考拉后飞 · 现金或 ANA 伙伴 · 时刻以开票日为准</td>
+          </tr>
+          <tr class="row-primary">
+            <td><span class="badge badge-plan">首选</span></td>
+            <td><strong>SQ636</strong></td>
+            <td>樟宜 → 羽田 · <strong>1/6</strong></td>
+            <td>约 22:50 → 翌 06:20</td>
+            <td>ANA 片道特典 · 约 2027/1/16 开抢 · 税 Amex</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-fallback">备选</span></td>
+            <td><strong>NH880</strong></td>
+            <td>悉尼直飞羽田</td>
+            <td>20:55 → 翌 05:45</td>
+            <td>若取消樟宜停留才用</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h4>⑤ 旧方案 · 去程经新加坡 / 凯恩斯</h4>
+      <p class="flight-alt-intro">
+        SQ635 + SQ203 去程已不用（改 NZ52 直飞 CHC）。大堡礁章节仍为备选。
+      </p>
+
+      <p class="flight-alt-intro" style="margin-top:1.5rem;">
+        <strong style="color:var(--gold);">订票顺序建议（方案 F′）：</strong>
+        纽航开售 NZ52 → ANA SQ636 → JQ194 / JQ419 / SQ221。
+      </p>
+    </div>
+
+      </div><!-- /booking-flights -->
+
+      <div class="booking-tab-panel" id="booking-hotels" role="tabpanel" aria-labelledby="tab-btn-hotels" hidden>
+
+      <div class="flight-booking-wrap">
+        <h3>🏨 酒店 · 18 晚（不含机上 2 晚）</h3>
+        <p class="flight-alt-intro">
+          预算约 <strong style="color:var(--text)">¥580,000–900,000 / 3 人</strong>（南岛加长到 13 晚）。
+          原则：<strong>贵的先锁、便宜的后订、全程优先免费取消</strong>；3 人优先 Family / 两室公寓。
+          刷卡分工见 <a href="#booking-cards" style="color:var(--reef);">信用卡 Tab</a>。
+        </p>
+
+        <table class="flight-table">
+          <thead>
+            <tr>
+              <th style="width:2rem;">✓</th>
+              <th>入住夜</th>
+              <th>地点</th>
+              <th>晚数</th>
+              <th>订法 / 渠道</th>
+              <th>何时订</th>
+              <th>备注</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="row-primary">
+              <td><input type="checkbox" aria-label="南岛酒店已订" /></td>
+              <td><strong>12/19–31</strong></td>
+              <td>南岛</td>
+              <td>13</td>
+              <td>Booking / Airbnb / Bookabach</td>
+              <td><strong>2027/3–4</strong> 占位</td>
+              <td>建议：CHC 1 · Tekapo 2 · Cook 1 · Wanaka 2 · QT 7（含 12/31）· 12/19 午抵可当天取车，不必机场过夜</td>
+            </tr>
+            <tr>
+              <td><input type="checkbox" aria-label="黄金海岸酒店已订" /></td>
+              <td>1/1–2</td>
+              <td>黄金海岸</td>
+              <td>2</td>
+              <td>Booking · Amex THC 比价</td>
+              <td>2027/9–10</td>
+              <td>Surfers Paradise · 1/1 午后到 · 1/3 下午退房飞悉尼</td>
+            </tr>
+            <tr>
+              <td><input type="checkbox" aria-label="悉尼酒店已订" /></td>
+              <td>1/3</td>
+              <td>悉尼</td>
+              <td>1</td>
+              <td>Booking · 现金</td>
+              <td>2027/10</td>
+              <td>1 晚市区 · 1/4 上午 Featherdale 后飞樟宜 · 不必拆 THC</td>
+            </tr>
+            <tr class="row-primary">
+              <td><input type="checkbox" aria-label="新加坡酒店已订" /></td>
+              <td><strong>1/4–5</strong></td>
+              <td>新加坡</td>
+              <td>2</td>
+              <td>Booking / Agoda · 或 Amex THC 连住</td>
+              <td><strong>2027/10</strong></td>
+              <td>Marina Bay 步行圈 · Parkroyal / Oasia · 叠 THC + 1 万 credit</td>
+            </tr>
+            <tr style="border-top:1px solid var(--mist);">
+              <td colspan="7" style="padding:0.6rem 0.5rem;font-size:0.82rem;color:var(--coral);">
+                不计酒店：<strong>12/18–19 NZ52 红眼 + Skycouch</strong> · <strong>1/6–7 SQ636 红眼</strong>（睡飞机）
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="booking-timeline">
+          <strong>订酒店时间线</strong><br />
+          ① <strong>2027/1–2</strong> 锁皇后镇 12/31（可退占位）→ ② <strong>2027/3–4</strong> 南岛其余 12 晚 → ③ <strong>2027/9–10</strong> GC / 悉尼 1 晚 / <strong>新加坡 2 晚 THC</strong> → ④ 出发前检查取消截止日
+        </div>
+
+        <h4 style="font-size:0.95rem;color:var(--reef);margin:1.75rem 0 0.75rem;padding-bottom:0.35rem;border-bottom:1px solid var(--mist);">各段策略</h4>
+        <table class="flight-table">
+          <thead>
+            <tr><th>段</th><th>建议档位</th><th>约 AUD/晚（3人）</th><th>要点</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>南岛 13 晚</td><td>民宿 + 汽车旅馆混住</td><td>均 220–400</td><td>12/19 午抵 CHC 当天取车 · 跨年夜最早锁 · 瓦纳卡可恢复 2 晚</td></tr>
+            <tr><td>黄金海岸 2 晚</td><td>Surfers 两室公寓</td><td>250–380</td><td>1/1 午后到 · Movie World / Sea World</td></tr>
+            <tr><td>悉尼 1 晚</td><td>CBD / Darling Harbour</td><td>280–450</td><td>1/3 到 · 1/4 早出 Featherdale</td></tr>
+            <tr><td>新加坡 2 晚</td><td>Parkroyal Marina Bay 等（泳池）</td><td>SGD 计 · 约合 350–500 AUD</td><td>回家 Recovery · THC 连住优先</td></tr>
+          </tbody>
+        </table>
+
+        <p class="flight-alt-intro" style="margin-top:1rem;">
+          <strong style="color:var(--text);">比价顺序：</strong>见下方优惠打法。连住 ≥2 晚时在
+          <a href="https://www.americanexpress.com/ja-jp/travel/" target="_blank" rel="noopener" style="color:var(--reef);">Amex Travel</a>
+          搜 THC：若「Booking 价 − THC 价 + USD 100 credit + 1 万 travel credit」为正才用 Amex。
+        </p>
+
+        <h4 id="hotel-deals" style="font-size:0.95rem;color:var(--reef);margin:1.75rem 0 0.75rem;padding-bottom:0.35rem;border-bottom:1px solid var(--mist);">💰 酒店优惠打法（本行程）</h4>
+        <p class="flight-alt-intro">
+          两张卡能叠的主要是<strong>连住礼遇</strong>和<strong>会员折扣</strong>，不是「每晚都打八折」。南岛民宿 THC / VLHC 几乎覆盖不到。
+        </p>
+
+        <table class="flight-table">
+          <thead>
+            <tr><th>方法</th><th>来源</th><th>能省什么</th><th>本行程怎么用</th></tr>
+          </thead>
+          <tbody>
+            <tr class="row-primary">
+              <td><strong>ザ・ホテル・コレクション</strong></td>
+              <td>Amex GP</td>
+              <td>连住 ≥2 晚：馆内 credit <strong>约 USD 100</strong> + 升房（视空房）+ 早到/晚退（视空房）<br />
+                <span class="hotel-tier">须 Amex Travel <strong>预付</strong> · 现场付不算</span></td>
+              <td><strong>优先：新加坡 1/4–5</strong>（THC 连住 + 1 万 credit）<br />
+                GC Hilton 次选 · 悉尼仅 1 晚通常不够 THC</td>
+            </tr>
+            <tr class="row-primary">
+              <td><strong>Travel Credit 1 万</strong></td>
+              <td>Amex GP 续卡</td>
+              <td>Amex Travel 酒店预付 <strong>≥2 万</strong> 减 1 万 · 可与 THC <strong>同单</strong></td>
+              <td>叠在 THC 那一单上（新或悉尼）· 一年一次 · 出发年确认有效期</td>
+            </tr>
+            <tr>
+              <td><strong>Visa Luxury Hotel Collection</strong></td>
+              <td>Olive Infinite</td>
+              <td>专用站预订：升房 + 2 人早餐 + USD 25 餐饮 + 15:00 退房（视酒店）<br />
+                <span class="hotel-tier"><a href="https://www.visaluxuryhotelcollection.com/" target="_blank" rel="noopener" style="color:var(--reef);">VLHC</a> / Olive 礼宾</span></td>
+              <td>仅高档店（新 / 悉尼）· 房价往往高于 Booking · <strong>先比总价再订</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Sands Elite</strong></td>
+              <td>Olive Infinite</td>
+              <td>MBS 房价约 <strong>15% off</strong> + SkyPark / 艺术科学馆等赠票</td>
+              <td>回家 2 晚可用 · 3 人房贵则仍住 Parkroyal THC</td>
+            </tr>
+            <tr>
+              <td><strong>Vトリップ</strong></td>
+              <td>Olive</td>
+              <td>海外酒店通常最高约 <strong>+10% V 积分</strong>（活动期更高，须看入住日）</td>
+              <td>房价常贵于 Booking · 用「房价差 vs 积分」算 · 2027/12 入住勿套 2026 夏活动</td>
+            </tr>
+            <tr>
+              <td><strong>IHG Gold Elite</strong></td>
+              <td>Olive 状态匹配</td>
+              <td>会员价 + 积分加速 · <strong>不含免费早餐</strong></td>
+              <td>备选：Holiday Inn / Crowne Plaza / voco GC · 官网登 IHG 号比价</td>
+            </tr>
+            <tr>
+              <td><strong>Booking Genius</strong></td>
+              <td>免费账号</td>
+              <td>对象店 10–20% off · Lv2 起部分店含早/升房</td>
+              <td><strong>南岛 13 晚 + GC / 悉尼公寓</strong>主力 · 勾 Genius + 免费取消</td>
+            </tr>
+            <tr>
+              <td>Agoda / 官网 / Airbnb</td>
+              <td>—</td>
+              <td>亚洲 Agoda 常更低 · 官网会员价 · Airbnb 周租/厨房</td>
+              <td>新加坡再比 Agoda · 南岛长住比周租 · 跨年可 Bookabach</td>
+            </tr>
+            <tr>
+              <td>フリー・ステイ・ギフト</td>
+              <td>Amex 年消 200 万+</td>
+              <td>国内 1 泊 2 人免费</td>
+              <td><strong>不能用在澳新</strong> · 出发前/回国后日本 1 晚</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h4 style="font-size:0.95rem;color:var(--reef);margin:1.75rem 0 0.75rem;padding-bottom:0.35rem;border-bottom:1px solid var(--mist);">各段建议渠道</h4>
+        <table class="flight-table">
+          <thead>
+            <tr><th>段</th><th>首选渠道</th><th>次选</th><th>不要指望</th></tr>
+          </thead>
+          <tbody>
+            <tr class="row-primary">
+              <td>南岛 13 晚</td>
+              <td>Booking 可退 + Airbnb/Bookabach · <strong>12/31 最早锁</strong></td>
+              <td>周租厨房房（省餐）</td>
+              <td>THC / VLHC / 金沙</td>
+            </tr>
+            <tr>
+              <td>黄金海岸 2 晚</td>
+              <td>两室公寓（Mantra / Accor）Booking</td>
+              <td>Hilton Surfers <strong>THC</strong> 若 3 人房型够用</td>
+              <td>国际线 lounge 式酒店礼遇</td>
+            </tr>
+            <tr class="row-primary">
+              <td>悉尼 3 晚</td>
+              <td><strong>拆单</strong>：1/3–4 THC 2 晚 + 1/5 Mascot Booking</td>
+              <td>Meriton 两室全程 Genius</td>
+              <td>3 晚都走 THC（最后一晚应近机场）</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="booking-timeline" style="margin-top:1rem;">
+          <strong>比价公式（连住 2 晚）</strong><br />
+          净成本 ≈ 房费 − 馆内 credit（USD 100 ≈ 餐/SPA，不是减房价）− Travel Credit 1 万（仅 Amex 预付 ≥2 万）<br />
+          再比 Booking Genius 含税总价。THC 的 USD 100 是<strong>店内消费券</strong>，不住餐厅就变相浪费 · 家庭早餐/晚餐能用掉再选 THC。<br />
+          同一晚不要既订 Booking 又订 Amex。VLHC 与 THC 也<strong>不能叠同一间房</strong>。
+        </div>
+      </div>
+
+      </div><!-- /booking-hotels -->
+
+      <div class="booking-tab-panel" id="booking-parks" role="tabpanel" aria-labelledby="tab-btn-parks" hidden>
+
+      <div class="flight-booking-wrap" id="park-book">
+        <h3>🎫 公园 · 景点 · 游船预约</h3>
+        <p class="flight-alt-intro">
+          圣诞–新年旺季，<strong style="color:var(--text)">容量有限的游船 / 体验会先售罄</strong>；多数公园本身不强制分时入园。
+          下表按行程日期。<span class="booking-priority booking-p0">必须订</span> 会没票 ·
+          <span class="booking-priority booking-p1">建议买</span> 网上更便宜或少排队 ·
+          <span class="booking-priority booking-p2">免预约</span> 当天走即可。
+        </p>
+
+        <div class="booking-timeline">
+          <strong>何时订（机票锁定之后）</strong><br />
+          · <strong>2027/2–3</strong> · <span class="booking-priority booking-p0">必须订</span> 12/29 Milford 游船 — 最早满<br />
+          · <strong>2027/9–10</strong> · 蒂卡波观星（12/21）· Shotover · Luge · TSS · Movie World 2 园套票<br />
+          · <strong>出发前 2–4 周</strong> · Featherdale 考拉 Encounter 时段（另收费，须另买门票）
+        </div>
+
+        <table class="flight-table">
+          <thead>
+            <tr>
+              <th>日期</th>
+              <th>项目</th>
+              <th>预约</th>
+              <th>当天时刻</th>
+              <th>建议何时订</th>
+              <th>备注</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>12/19</td>
+              <td>基督城 Botanic Gardens / 超市</td>
+              <td><span class="booking-priority booking-p2">免预约</span></td>
+              <td>12:50 落地后取车 · 短逛再入住</td>
+              <td>—</td>
+              <td>免费 · 不必赶 3.5h 去蒂卡波（可次日再开）</td>
+            </tr>
+            <tr>
+              <td>12/20</td>
+              <td>基督城 → 蒂卡波</td>
+              <td><span class="booking-priority booking-p2">免预约</span></td>
+              <td>白天开车约 3h</td>
+              <td>—</td>
+              <td>今晚先适应时差，观星留明天</td>
+            </tr>
+            <tr>
+              <td>12/21</td>
+              <td>好牧羊人教堂</td>
+              <td><span class="booking-priority booking-p2">免预约</span></td>
+              <td>上午尽早（停车位少）</td>
+              <td>—</td>
+              <td>教堂内部参观有时收费/限流，外观拍照免费</td>
+            </tr>
+            <tr class="row-primary">
+              <td>12/21 夜</td>
+              <td><strong>Dark Sky Project 观星</strong></td>
+              <td><span class="booking-priority booking-p0">必须订</span></td>
+              <td>12 月日落晚 · 场次多在 <strong>21:00 后</strong><br />基地报到：出发前 15–20 分钟</td>
+              <td><strong>2027/9–10</strong></td>
+              <td>比平安夜好订。Summit 或 Crater（家庭友好）。阴天可改期/退</td>
+            </tr>
+            <tr>
+              <td>12/22</td>
+              <td>库克山 Hooker Valley 步道</td>
+              <td><span class="booking-priority booking-p2">免预约</span></td>
+              <td>上午出发，往返约 3h</td>
+              <td>—</td>
+              <td>DOC 步道不预约</td>
+            </tr>
+            <tr>
+              <td>12/23–24</td>
+              <td>That Wanaka Tree + Puzzling World</td>
+              <td><span class="booking-priority booking-p1">建议买</span></td>
+              <td>树免费 · 迷宫开园后随时 · 室内约 2–3h</td>
+              <td>迷宫出发前数日～现场</td>
+              <td>恢复 2 晚瓦纳卡，圣诞夜可慢慢玩</td>
+            </tr>
+            <tr>
+              <td>12/25</td>
+              <td>Skyline 缆车 + Luge</td>
+              <td><span class="booking-priority booking-p1">建议买</span></td>
+              <td>建议 10:00 后上山<br />Luge 需成人同乘（8 岁 OK）</td>
+              <td>出发前 2–4 周买套票</td>
+              <td>圣诞日查开园；无强制分时</td>
+            </tr>
+            <tr class="row-primary">
+              <td>12/26</td>
+              <td><strong>Shotover Jet</strong></td>
+              <td><span class="booking-priority booking-p0">必须订</span></td>
+              <td>选一个出发时段 · 提前 15 分钟报到</td>
+              <td>出发前 3–8 周</td>
+              <td>身高 <strong>109cm+</strong></td>
+            </tr>
+            <tr>
+              <td>12/27</td>
+              <td>TSS Earnslaw + 农场</td>
+              <td><span class="booking-priority booking-p1">建议买</span></td>
+              <td>常见 12:00 / 14:00 班 · 约 3h</td>
+              <td>出发前 2–4 周</td>
+              <td>家庭友好</td>
+            </tr>
+            <tr class="row-primary">
+              <td>12/29</td>
+              <td><strong>Milford Sound 游船</strong></td>
+              <td><span class="booking-priority booking-p0">必须订</span></td>
+              <td>皇后镇约 <strong>07:00</strong> 出发（车程 ~4h）<br />游船常见 <strong>13:00–15:00</strong><br />回镇约 <strong>19:30–20:30</strong></td>
+              <td><strong>2027/2–3 最早订</strong></td>
+              <td>跨年前做峡湾，比 1/1 早起友好。RealNZ / Southern Discoveries</td>
+            </tr>
+            <tr>
+              <td>1/2</td>
+              <td>Movie World</td>
+              <td><span class="booking-priority booking-p1">建议买</span></td>
+              <td>全日 · 开园约 09:30–10:00</td>
+              <td>2027/9–10 买 <strong>2 日 2 园</strong></td>
+              <td>无强制分时</td>
+            </tr>
+            <tr>
+              <td>1/3</td>
+              <td>Sea World</td>
+              <td><span class="booking-priority booking-p1">建议买</span></td>
+              <td>上午入园 · 午后赶 JQ419</td>
+              <td>与 Movie World 同一套票</td>
+              <td>查开园时刻 · 留足去机场时间</td>
+            </tr>
+            <tr class="row-primary">
+              <td>1/4</td>
+              <td><strong>Featherdale 考拉 Encounter</strong></td>
+              <td><span class="booking-priority booking-p0">必须订</span></td>
+              <td>开园 09:00 前到<br />Kindy Encounter：<strong>09:15 / 09:45</strong><br />须提前 30 分钟在园内会合<br />12:00–13:00 考拉午睡，拍照点关闭</td>
+              <td>出发前 2–4 周</td>
+              <td>NSW <strong>不可抱</strong>考拉；官方是摸+拍照。Encounter 另收费，<strong>门票另买</strong>。入园本身可现场</td>
+            </tr>
+            <tr>
+              <td>1/4 下午</td>
+              <td>悉尼歌剧院外观</td>
+              <td><span class="booking-priority booking-p2">免预约</span></td>
+              <td>Circular Quay 步行</td>
+              <td>—</td>
+              <td>内部导览才要订时段。本行程只看外观</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h4 style="font-size:0.95rem;color:var(--reef);margin:2rem 0 0.75rem;padding-bottom:0.35rem;border-bottom:1px solid var(--mist);">备选（本行程未排，若加进去才要订）</h4>
+        <table class="flight-table">
+          <thead>
+            <tr><th>项目</th><th>预约</th><th>说明</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Reef Magic 外礁（旧方案）</td>
+              <td><span class="booking-priority booking-p0">必须订</span></td>
+              <td>本方案 F 已不走凯恩斯。若改回先澳后纽再订</td>
+            </tr>
+            <tr>
+              <td>河川生态园 River Safari</td>
+              <td><span class="booking-priority booking-p1">建议买</span></td>
+              <td>12/20 备选。网上买票即可，Boat Ride 现场排队</td>
+            </tr>
+            <tr>
+              <td>Night Safari</td>
+              <td><span class="booking-priority booking-p1">建议买</span></td>
+              <td>有入园时段。与「20:30 前回酒店」冲突，2 日版不建议</td>
+            </tr>
+            <tr>
+              <td>皇家国家公园 Wattamolla</td>
+              <td><span class="booking-priority booking-p0">旺季要订车位</span></td>
+              <td>12–1 月 NPWS 常要求车辆分时预约，停车位极少</td>
+            </tr>
+            <tr>
+              <td>蓝山 Scenic World</td>
+              <td><span class="booking-priority booking-p1">建议买</span></td>
+              <td>套票网上买；无强制分时</td>
+            </tr>
+            <tr>
+              <td>Taronga 动物园</td>
+              <td><span class="booking-priority booking-p1">建议买</span></td>
+              <td>可换 Featherdale。Wild Australia 等体验另订</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      </div><!-- /booking-parks -->
+
+      <div class="booking-tab-panel" id="booking-cards" role="tabpanel" aria-labelledby="tab-btn-cards" hidden>
+
+      <div class="flight-booking-wrap">
+        <h3>💳 信用卡 · 本行程用法</h3>
+        <p class="flight-alt-intro">
+          <strong style="color:var(--text);">分工：</strong>Amex Gold Preferred → <strong>全部机票</strong>（触发海外旅伤保险）· THC 连住 / Travel Credit / 行李宅配。
+          Olive Infinite → PP / 大额活动 / 金沙 · PP <strong>只用 Olive</strong>（无限次）；Amex PP 年仅 2 次留他用。
+        </p>
+
+        <div class="card-split">
+          <div class="card-benefit-box">
+            <h4>Olive Infinite（Visa Infinite）</h4>
+            <ul>
+              <li><strong>PP プレステージ 无限次</strong> — 全行程攻略见 <a href="#pp-lounge" style="color:var(--reef);">下方 PP 表 ↓</a> · 回家 Jewel / SATS 最重要</li>
+              <li><strong>金沙 Sands Elite</strong> — 若住/玩 MBS：约 15% 房折、SkyPark 等赠票（Parkroyal 不适用）</li>
+              <li><strong>主题乐园 / Milford 等大额</strong> — 可选 Olive 付（购物安心保険 · 与 Amex 旅伤险分工）</li>
+              <li><strong>IHG Gold</strong> — 备选 Holiday Inn 等会员价</li>
+              <li><strong>Vトリップ</strong> — 海外酒店最高约 +10% V 积分（与 Booking 比价后再订）</li>
+            </ul>
+          </div>
+          <div class="card-benefit-box">
+            <h4>Amex Gold Preferred</h4>
+            <ul>
+              <li><strong>海外旅行保险（利用付帯）</strong> — <strong>NZ52 现金票用 Amex 付</strong> → 3 人（家族特約）；SQ636 税费可叠刷<br />
+                <span class="hotel-tier">主卡 1 亿 · 配偶/8 岁女儿 死亡 1,000 万 · 疾病/伤害治疗各 200 万</span></li>
+              <li><strong>ザ・ホテル・コレクション</strong> — 连住 ≥2 晚：约 USD 100 馆内 credit + 升房（视空房）<br />
+                <span class="hotel-tier">新加坡 Parkroyal · GC Hilton Surfers</span></li>
+              <li><strong>Travel Credit 1 万/年</strong> — Amex Travel 预付酒店 ≥2 万可减 1 万</li>
+              <li><strong>フリー・ステイ・ギフト</strong> — 年消 200 万+续卡 → <strong>国内</strong> 1 泊 2 人免费（出发前/后日本 1 晚）</li>
+              <li><strong>海外手荷物免费宅配</strong> — 12/18 去<strong>成田</strong> · 1/7 回国（主卡 1 箱/程）</li>
+              <li><strong>MR 积分</strong> — 机票消费 1% 累积 · MR Plus + ANA コース可转里程</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="booking-timeline" style="margin-top:1rem;">
+          <strong>Amex 付机票 · 保险触发要点</strong><br />
+          ① <strong>NZ52 全额现金</strong>必须 Amex 付（触发旅伤）<br />
+          ② SQ636 税费建议也刷 Amex；JQ / SQ221 可改低手续费卡<br />
+          ③ 无 Amex 家族卡 OK — 主卡付上述旅费后，<strong>配偶 + 8 岁女儿</strong>走家族特約<br />
+          ④ 仅付酒店<strong>不能</strong>触发 · 若 ANA 税刷不了 Amex，改刷羽田/成田<strong>电车/巴士</strong>至机场也可触发<br />
+          ⑤ 出险先打 Amex オーバーシーズ・アシスト · 同一事故勿重复向 Olive 理赔
+        </div>
+
+        <h4 style="font-size:0.95rem;color:var(--reef);margin:1.75rem 0 0.75rem;padding-bottom:0.35rem;border-bottom:1px solid var(--mist);">推荐刷卡分工</h4>
+        <table class="flight-table">
+          <thead>
+            <tr><th>项目</th><th>用哪张卡</th><th>说明</th></tr>
+          </thead>
+          <tbody>
+            <tr class="row-primary"><td>票 A · ANA 特典税 ~¥279,000</td><td><strong>Amex</strong></td><td>触发 3 人海外旅伤保险 · 附 MR 积分</td></tr>
+            <tr class="row-primary"><td>票 B/C/D · JQ 现金段</td><td><strong>Amex</strong></td><td>jetstar.com / 各航司官网 · 与票 A 同卡</td></tr>
+            <tr class="row-primary"><td>12/19 Jewel PP</td><td><strong>Olive</strong></td><td>不占 Amex PP 次数</td></tr>
+            <tr><td>新加坡 / GC 连住 2 晚（THC 划算时）</td><td><strong>Amex</strong></td><td>THC credit + 1 万 travel credit</td></tr>
+            <tr><td>南岛 7 晚 + 跨年</td><td>Booking 任意卡</td><td>THC 覆盖少 · 免费取消优先</td></tr>
+            <tr><td>悉尼 2 晚 THC + 1 晚 Mascot</td><td>Amex + Booking</td><td>拆分订单</td></tr>
+            <tr><td>大堡礁 / Movie World 等</td><td>Olive 或 Amex</td><td>大额可选 Olive（购物保険）· 不影响 Amex 旅伤已触发</td></tr>
+            <tr><td>若改住 Marina Bay Sands</td><td><strong>Olive</strong></td><td>匹配 Sands Elite + 付房费</td></tr>
+          </tbody>
+        </table>
+
+        <h4 id="fx-cards" style="font-size:0.95rem;color:var(--reef);margin:1.75rem 0 0.75rem;padding-bottom:0.35rem;border-bottom:1px solid var(--mist);">🌍 現地刷卡 · 哪张合算</h4>
+        <p class="flight-alt-intro">
+          机票/PP/THC 仍按上表。現地日常：<strong>IDARE 已有约 70 万 → 按プラチナ（海外手续费 0%）来规划</strong>。
+          70 万是<strong>保级余额</strong>，旅行开销另充，不要把它花穿。
+        </p>
+        <table class="flight-table">
+          <thead>
+            <tr><th>卡</th><th>海外实际成本</th><th>本行程怎么用</th></tr>
+          </thead>
+          <tbody>
+            <tr class="row-primary">
+              <td><strong>IDARE（イデア）</strong><br /><span class="hotel-tier">Visa 预付 · 现有 ≈70 万</span></td>
+              <td>
+                プラチナ（前月平均 ≥70 万）：<strong>海外事务费 0%</strong><br />
+                掉到ゴールド：1% · シルバー 2% · ブロンズ 3%<br />
+                12 月档看 <strong>11 月</strong>平均 · 1 月档看 <strong>12 月</strong>平均
+              </td>
+              <td>
+                <strong>現地吃饭 / 门票 / 超市主力</strong>（含新加坡 SGD）<br />
+                70 万留着保级 · <strong>另充</strong>旅行消费金（餐食+门票大约再 50–80 万）<br />
+                <span class="pp-skip">预付卡：租车押金、部分酒店前台常被拒</span>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Sony Bank WALLET</strong><br /><span class="hotel-tier">Visa 借记</span></td>
+              <td>
+                AUD/NZD 预换外货：刷卡 0%（换汇点差约 0.2–0.5%）<br />
+                SGD / 没换外货：<strong>1.79%</strong> · ATM 再加 ¥220
+              </td>
+              <td>
+                <strong>备卡</strong>：IDARE 被拒、或想锁汇价时换 AUD/NZD<br />
+                新加坡索尼无 SGD，不如 IDARE プラチナ
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Olive Infinite</strong></td>
+              <td>3.63% − 约 1% 积分 ≈ <strong>净亏 ~2.6%</strong></td>
+              <td>PP / 金沙 / <strong>租车·酒店押金</strong>（必须信用卡）</td>
+            </tr>
+            <tr>
+              <td><strong>Amex Gold Preferred</strong></td>
+              <td>3.5% − 1% MR ≈ <strong>净亏 ~2.5%</strong></td>
+              <td>保险已在日本触发 · 現地不必刷 · 小店常不收</td>
+            </tr>
+          </tbody>
+        </table>
+        <table class="flight-table" style="margin-top:0.75rem;">
+          <thead>
+            <tr><th>场景</th><th>用哪张</th><th>备注</th></tr>
+          </thead>
+          <tbody>
+            <tr class="row-primary"><td>新加坡 / 凯恩斯 / 南岛 / GC / 悉尼 · 吃喝门票超市</td><td><strong>IDARE</strong></td><td>选当地货币 · 拒绝 DCC 日元</td></tr>
+            <tr><td>IDARE 刷不了时</td><td>索尼 AUD/NZD</td><td>借记比预付通过率略高</td></tr>
+            <tr><td>基督城租车押金</td><td><strong>Olive 信用卡模式</strong></td><td>预付/借记常被拒</td></tr>
+            <tr><td>酒店前台押金</td><td>Olive 或 Amex</td><td>不要交 IDARE</td></tr>
+            <tr><td>ATM 取现</td><td>尽量不取</td><td>非取不可用索尼</td></tr>
+          </tbody>
+        </table>
+        <div class="booking-timeline" style="margin-top:1rem;">
+          <strong>IDARE 70 万保级（12/18–1/6）</strong><br />
+          ① <strong>11 月</strong>整月平均 ≥70 万 → 12 月是プラチナ（新加坡+澳新前半）<br />
+          ② <strong>12 月</strong>整月平均仍 ≥70 万 → 1 月 1–6 日还是 0%（别把保级金花掉）<br />
+          ③ 做法：70 万当地板不动 · 11 月底前<strong>另充</strong>消费金 · 或旅行中从日本再转入<br />
+          ④ 若只留正好 70 万又边花边降，12 月平均掉档 → 1 月可能变成收 1–3%<br />
+          ⑤ 现场永远选 <strong>SGD / AUD / NZD</strong>，不要「用日元结算」
+        </div>
+
+        <h4 id="pp-lounge" style="font-size:0.95rem;color:var(--reef);margin:2rem 0 0.75rem;padding-bottom:0.35rem;border-bottom:1px solid var(--mist);">✈ Priority Pass 休息室 · 全行程（Olive 无限次 · 3 人）</h4>
+        <p class="flight-alt-intro">
+          主卡 + <strong>Olive 家族卡</strong>均可出示 PP App · 同行人数以 App 登记为准（Prestige 通常不限次带人）。
+          <strong>Amex PP 本趟不用</strong>（年仅 2 次留国内/其他行程）。出发前用
+          <a href="https://www.prioritypass.com/" target="_blank" rel="noopener" style="color:var(--reef);">Priority Pass App</a>
+          核对营业时间与是否满员。
+          <span class="hotel-tier" style="margin-top:0.4rem;"><span class="pp-yes">✓ 含</span> · <span class="pp-paid">△ 加钱</span> · <span class="pp-no">✗ 无</span> · 设施以当天 App / 现场为准</span>
+        </p>
+
+        <table class="flight-table pp-lounge-table">
+          <thead>
+            <tr>
+              <th style="width:2.2rem;">#</th>
+              <th>日期</th>
+              <th>机场 · 休息室</th>
+              <th>饭</th>
+              <th>洗澡</th>
+              <th>时段 / 备注</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="row-primary">
+              <td>1</td>
+              <td><strong>12/18 傍晚</strong><br /><span class="alt-note">NZ52 出发 · 成田 T1</span></td>
+              <td><span class="pp-star">★★</span> <strong>成田 T1 · IASS Lounge</strong><br />
+                <span class="hotel-tier">PP App 搜 Narita T1 · 出发前核对</span></td>
+              <td><span class="pp-yes">✓</span> 简餐 / 热食看时段</td>
+              <td><span class="pp-no">✗</span> 通常无淋浴</td>
+              <td>21:40 起飞 → <strong>18:30–20:00</strong> 进 · 过关后使用<br />
+                满员改 POWER LOUNGE 等 T1 备选</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td><strong>12/19 午</strong><br /><span class="alt-note">NZ52 到达</span></td>
+              <td>基督城 CHC</td>
+              <td class="pp-no">✗</td>
+              <td class="pp-no">✗</td>
+              <td>12:50 落地 · 入境取行李 · 机场取车</td>
+            </tr>
+            <tr class="row-primary">
+              <td>3</td>
+              <td><strong>1/1 上午</strong><br /><span class="alt-note">JQ194 出发</span></td>
+              <td><span class="pp-star">★★</span> <strong>皇后镇 · Manaia Lounge</strong><br />
+                <span class="hotel-tier"><a href="https://www.prioritypass.com/en-GB/lounges/new-zealand/queenstown/zqn-manaia-lounge" target="_blank" rel="noopener" style="color:var(--reef);">PP · 国际出发 L1</a></span></td>
+              <td><span class="pp-yes">✓</span> 热冷自助</td>
+              <td><span class="pp-no">✗</span> 无淋浴<br /><span class="hotel-tier">酒店退房前洗完</span></td>
+              <td>约 12:40 起飞 → <strong>10:00 后</strong>进 · 最多 3h</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td><strong>1/3 下午</strong><br /><span class="alt-note">JQ419 出发</span></td>
+              <td>黄金海岸 OOL 国内</td>
+              <td class="pp-no">✗</td>
+              <td class="pp-no">✗</td>
+              <td>澳国内线通常无好用 PP · Sea World 后直接登机</td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td><strong>1/4 下午</strong><br /><span class="alt-note">SQ221 出发</span></td>
+              <td><span class="pp-star">★★★</span> <strong>悉尼 T1 · The House</strong><br />
+                <span class="hotel-tier">PP · Gate 50 前 · 儿童游戏室</span></td>
+              <td><span class="pp-yes">✓</span> 自助热食</td>
+              <td><span class="pp-paid">△</span> 淋浴 AUD 20</td>
+              <td>约 16:25 起飞 → Featherdale 后直接去机场 · 起飞前 3h 可进</td>
+            </tr>
+            <tr class="row-primary">
+              <td>6</td>
+              <td><strong>1/4 夜里</strong><br /><span class="alt-note">SQ221 到达</span></td>
+              <td><span class="pp-star">★★★</span> <strong>樟宜 Jewel · Changi Lounge</strong><br />
+                <span class="hotel-tier">PP · Jewel L1</span></td>
+              <td><span class="pp-yes">✓</span> 热食点餐（21:00 截止）</td>
+              <td><span class="pp-yes">✓</span> 淋浴含在 PP</td>
+              <td>约 21:25 落地 · 若 Lounge 仍开可先洗；否则次日 1/5 再进</td>
+            </tr>
+            <tr class="row-primary">
+              <td>7</td>
+              <td><strong>1/6 傍晚</strong><br /><span class="alt-note">SQ636 出发</span></td>
+              <td><span class="pp-star">★★★</span> <strong>樟宜 T3 · SATS Premier</strong></td>
+              <td><span class="pp-yes">✓</span> 热食自助</td>
+              <td><span class="pp-yes">✓</span> 淋浴含在 PP</td>
+              <td>约 22:50 起飞 → <strong>19:30 后</strong>进 · 满员改 Ambassador Transit</td>
+            </tr>
+            <tr>
+              <td>8</td>
+              <td><strong>1/7 清晨</strong><br /><span class="alt-note">SQ636 到达</span></td>
+              <td>羽田 HND</td>
+              <td>—</td>
+              <td>—</td>
+              <td>约 06:20 落地 · 不用 PP · 直接回家</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="booking-timeline" style="margin-top:1rem;">
+          <strong>按日程用法</strong><br />
+          ① <strong>12/18</strong> 成田 T1 IASS / POWER LOUNGE · NZ52 21:40 前过关<br />
+          ② <strong>1/1</strong> 皇后镇 Manaia 有饭无淋浴 · 退房前洗完<br />
+          ③ <strong>1/4</strong> 悉尼 The House（若赶得及）→ 樟宜 Jewel 先洗澡<br />
+          ④ <strong>1/6</strong> SATS Premier 晚饭/淋浴 → SQ636 · 出示 <strong>PP App QR + 登机牌 + 护照</strong>
+        </div>
+      </div>
+
+      </div><!-- /booking-cards -->
+
+      <div class="booking-tab-panel" id="booking-misc" role="tabpanel" aria-labelledby="tab-btn-misc" hidden>
+
+      <div class="flight-booking-wrap">
+        <h3>📄 签证 · 保险 · 里程碑</h3>
+
+        <table class="flight-table">
+          <thead>
+            <tr><th>国家/地区</th><th>3 人家庭（中国护照 · 在日）</th><th>何时办</th></tr>
+          </thead>
+          <tbody>
+            <tr class="row-primary">
+              <td><strong>新西兰 Visitor Visa</strong></td>
+              <td><strong>必须申请</strong> · 东京直飞基督城 = 先入纽，<strong>不能</strong>用「中国护照 + 有效澳签 + NZeTA」trial（那条只适用于<strong>从澳大利亚直接飞来</strong>）<br />
+                在线申请：<a href="https://www.immigration.govt.nz/visas/visitor-visa/" target="_blank" rel="noopener" style="color:var(--reef);">INZ Visitor Visa</a> · 3 人各自递交 · 8 岁随行<br />
+                <span class="hotel-tier">自澳入境 NZeTA trial 仅当改回「先澳后纽」才可能用 · 2027 出行前再核</span></td>
+              <td><strong>2027/5–8</strong><br />12/19 入境前获批</td>
+            </tr>
+            <tr class="row-primary">
+              <td><strong>澳洲 Visitor 600</strong></td>
+              <td><strong>必须申请</strong> · 中国护照<strong>不可</strong> ETA/eVisitor · <a href="https://immi.homeaffairs.gov.au/" target="_blank" rel="noopener" style="color:var(--reef);">ImmiAccount</a> Tourist stream · 每人单独申请 · 8 岁须父母同意书<br />
+                在日申请：若要求生物识别，日本无采集点 → 上传在留卡等说明（见澳驻日使馆）<br />
+                费用：<a href="https://immi.homeaffairs.gov.au/visas/visa-pricing-estimator" target="_blank" rel="noopener" style="color:var(--reef);">Visa Pricing Estimator</a> 以提交日为准</td>
+              <td><strong>2027/5</strong><br />1/1 黄金海岸入境前获批</td>
+            </tr>
+            <tr class="row-primary">
+              <td><strong>新加坡</strong></td>
+              <td><strong>普通护照 30 日免签</strong>（非 96h 过境）· 抵境前 3 日内填 <a href="https://eservices.ica.gov.sg/sgarrivalcard/" target="_blank" rel="noopener" style="color:var(--reef);">SG Arrival Card</a><br />
+                <span class="hotel-tier">1/4 樟宜入境 · 1/6 离开</span></td>
+              <td>1/4 落地前 3 日内</td>
+            </tr>
+            <tr>
+              <td>旅行保险</td>
+              <td><strong>Amex</strong> 付 NZ52 现金票（+ 可选 SQ636 税）→ 3 人海外旅伤（家族特約）</td>
+              <td>订票 A 起</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <details style="margin-top:1.25rem;color:var(--muted);font-size:0.85rem;">
+          <summary style="cursor:pointer;color:var(--reef);font-weight:500;">📜 官方原文摘录（2025–2026 年页面 · 2027 出行前再核对）</summary>
+          <div style="margin-top:0.75rem;line-height:1.75;">
+            <p><strong>🇸🇬 新加坡驻北京使馆</strong> · <a href="https://beijing.mfa.gov.sg/consular-services/visa-information/" target="_blank" rel="noopener" style="color:var(--reef);">Visa information</a></p>
+            <blockquote style="margin:0.5rem 0;padding:0.75rem 1rem;border-left:3px solid var(--reef);background:rgba(0,0,0,0.2);font-style:italic;color:var(--text);">
+              With effect from 9 February 2024, holders of Ordinary Passports issued by the People's Republic of China will be exempted from visa requirements for a stay of up to 30 days in Singapore.
+            </blockquote>
+            <p style="font-size:0.82rem;">另：Visitors are required to submit their SG Arrival Card within 3 days before arriving in Singapore, via ICA's e-Service.</p>
+
+            <p style="margin-top:1rem;"><strong>🇦🇺 澳洲驻华使馆</strong> · <a href="https://china.embassy.gov.au/bjng/DIMA0301.html" target="_blank" rel="noopener" style="color:var(--reef);">Visiting Australia</a></p>
+            <blockquote style="margin:0.5rem 0;padding:0.75rem 1rem;border-left:3px solid var(--reef);background:rgba(0,0,0,0.2);font-style:italic;color:var(--text);">
+              People's Republic of China (PRC) passport holders are not eligible to apply for an ETA.<br /><br />
+              You must apply for this visa online at ImmiAccount. Every person who wishes to apply for a Visitor visa must make their own individual application.<br /><br />
+              IMPORTANT: All Visitor visa applicants under 18 years of age must provide evidence that their parents or legal guardian(s) consent to the grant of the visa.
+            </blockquote>
+            <p style="font-size:0.82rem;"><strong>澳驻日使馆</strong>（<a href="https://japan.embassy.gov.au/tkyo/visa_main.html" target="_blank" rel="noopener" style="color:var(--reef);">Biometrics</a>）：Japan is not currently part of Australia's biometrics collection program … If you receive a request … upload … evidence that you are in Japan (residence card …).</p>
+
+            <p style="margin-top:1rem;"><strong>🇳🇿 本行程须办 Visitor Visa</strong>（成田直飞 ≠ 从澳入境）· <a href="https://www.immigration.govt.nz/visas/visitor-visa/" target="_blank" rel="noopener" style="color:var(--reef);">INZ Visitor Visa</a></p>
+            <p style="font-size:0.82rem;margin-bottom:1rem;">下面这段 NZeTA trial <strong>不适用于本方案</strong>，仅当改回「从澳大利亚直接飞来新西兰」才可能用：</p>
+            <p><strong>🇳🇿 新西兰移民局</strong> · <a href="https://www.immigration.govt.nz/visit/what-you-need-to-visit-new-zealand/chinese-and-pacific-island-visitors-travelling-from-australia/" target="_blank" rel="noopener" style="color:var(--reef);">Chinese visitors from Australia</a></p>
+            <blockquote style="margin:0.5rem 0;padding:0.75rem 1rem;border-left:3px solid var(--reef);background:rgba(0,0,0,0.2);font-style:italic;color:var(--text);">
+              To travel to New Zealand without a visa you must: be travelling to New Zealand directly from Australia … have a passport from China … have an eligible Australian visa … have a valid NZeTA.<br /><br />
+              You cannot use an NZeTA if: you are transiting through Australia on the way to New Zealand, or you are flying from any country other than Australia.<br /><br />
+              Visitor — Subclass 600 [is listed under Eligible Australian visas.]
+            </blockquote>
+            <p style="font-size:0.82rem;">新闻稿（<a href="https://www.immigration.govt.nz/about-us/news-centre/easier-travel-from-australia-to-new-zealand-for-chinese-visitors/" target="_blank" rel="noopener" style="color:var(--reef);">2025/11/3</a>）：This is a trial for 12 months. · 中文 PDF：<a href="https://www.immigration.govt.nz/assets/inz/documents/media/Fact-sheet-Trial-of-Australian-visa-recognition-for-eligible-Chinese-visitors.pdf" target="_blank" rel="noopener" style="color:var(--reef);">Fact sheet</a></p>
+          </div>
+        </details>
+
+        <div class="booking-timeline">
+          <strong>里程碑日历</strong>（详见 <a href="#book" style="color:var(--reef);">下方抢票区</a>）<br />
+          · <strong>纽航公布 2027/28 季</strong> 即订 NZ52 + Skycouch（票 A · Amex）<br />
+          · <strong>约 2027/1/16</strong> ANA 片道 SQ636（票 E）<br />
+          · <strong>2027/2 上旬</strong> JQ194 + JQ419 开售即订（票 B、C）<br />
+          · <strong>2027/2–3</strong> Milford 游船（见 <a href="#park-book" style="color:var(--reef);">景点预约</a>）<br />
+          · <strong>2027/5–8</strong> NZ Visitor Visa + 澳洲 Visitor 600（各 3 人）<br />
+          · <strong>2027/9–10</strong> 观星 / Shotover / 主题乐园套票 · 酒店最终确认
+        </div>
+
+        <p class="flight-alt-intro" style="margin-top:1rem;">
+          公园 / 游船 / 主题乐园预约表 → <a href="#park-book" style="color:var(--reef);">预订中心 · 公园 · 景点</a>
+        </p>
+      </div>
+
+      </div><!-- /booking-misc -->
+
+    </div><!-- /booking-hub -->
+  </section>
+
+  <!-- PHOTO BREAK NZ -->
+  <div class="photo-break" style="background-image:url('images/lake-tekapo.jpg')">
+    <blockquote>「蒂卡波的蓝，是上帝打翻的颜料桶。」</blockquote>
+  </div>
+
+  <!-- SOUTH ISLAND -->
+  <section id="nz">
+    <div class="region">
+      <div class="region-header">
+        <img class="region-img" src="images/milford-sound.jpg" alt="新西兰南岛" loading="lazy" />
+        <div class="region-intro">
+          <div class="days">Chapter 01 · 13 晚 · 自驾</div>
+          <h2>新西兰南岛 · 中土世界</h2>
+          <p>12/19 午 <strong>NZ52 Skycouch</strong> 直达成田→基督城 → 自驾皇后镇 · <strong style="color:var(--gold)">12/31 跨年</strong> → 1/1 JQ194 飞黄金海岸。开头不再绕澳，峡湾放在跨年前。</p>
+        </div>
+      </div>
+
+      <div class="days-grid">
+        <div class="day-card">
+          <div class="day-date"><div class="d-num">19</div><div class="d-mon">12月 日</div></div>
+          <div class="day-body">
+            <div class="location">✈ NZ52 · 基督城</div>
+            <h3>午抵 · 取车 · 不赶路</h3>
+            <p>约 <strong>12:50</strong> 落地。入境、取 SUV、超市补货，<span class="highlight-text">Botanic Gardens</span> 短逛。今晚住基督城——红眼后再开 3.5h 不合适。</p>
+          </div>
+        </div>
+        <div class="day-card">
+          <div class="day-date"><div class="d-num">20</div><div class="d-mon">12月 一</div></div>
+          <div class="day-body">
+            <div class="location">📍 基督城 → 蒂卡波</div>
+            <h3>蓝湖公路</h3>
+            <p>白天开约 3h 到 <span class="highlight-text">Lake Tekapo</span>。今晚先适应时差，观星留明天。</p>
+          </div>
+        </div>
+        <div class="day-card featured">
+          <div class="day-date"><div class="d-num">21</div><div class="d-mon">12月 二</div></div>
+          <div class="day-body">
+            <div class="location">📍 蒂卡波 Lake Tekapo</div>
+            <h3>好牧羊人教堂 + 观星</h3>
+            <p>上午 <span class="highlight-text">好牧羊人教堂</span> + 鲁冰花（若季末仍有）。夜访 Dark Sky Project 或 Mount John——比平安夜更好订。</p>
+            <span class="kid-badge">👧 8 岁专区</span>
+            <span class="kid-note"><strong>观星夜：</strong>带红光手电；穿够保暖。</span>
+          </div>
+        </div>
+        <div class="day-card featured">
+          <div class="day-date"><div class="d-num">22</div><div class="d-mon">12月 三</div></div>
+          <div class="day-body">
+            <div class="location">📍 库克山 Mt Cook</div>
+            <h3>普卡基湖 · Hooker Valley</h3>
+            <p>沿 <span class="highlight-text">Lake Pukaki</span> 奶蓝湖岸驱车。<span class="highlight-text">Hooker Valley Track</span> 3h 往返平路——8 岁能自己走完。</p>
+            <span class="kid-badge">👧 8 岁专区</span>
+            <span class="kid-note"><strong>徒步：</strong>swing bridge 很好玩。带零食 + 防风外套。</span>
+          </div>
+        </div>
+        <div class="day-card featured">
+          <div class="day-date"><div class="d-num">23</div><div class="d-mon">12月 四</div></div>
+          <div class="day-body">
+            <div class="location">📍 瓦纳卡 Wanaka</div>
+            <h3>#ThatWanakaTree</h3>
+            <p>Crown Range 到 Wanaka，拍树。弯多，给娃准备晕车贴。迷宫可留明天。</p>
+            <span class="kid-badge">👧 8 岁专区</span>
+          </div>
+        </div>
+        <div class="day-card featured">
+          <div class="day-date"><div class="d-num">24</div><div class="d-mon">12月 五</div></div>
+          <div class="day-body">
+            <div class="location">📍 瓦纳卡</div>
+            <h3>Puzzling World · 平安夜</h3>
+            <p>全天 <span class="highlight-text">Puzzling World</span>。餐厅提前订——圣诞夜南岛会满。</p>
+            <span class="kid-badge">👧 8 岁专区</span>
+            <span class="kid-note"><strong>恢复 2 晚：</strong>8 岁可以慢慢玩迷宫，不用当天赶去皇后镇。</span>
+          </div>
+        </div>
+        <div class="day-card featured">
+          <div class="day-date"><div class="d-num">25</div><div class="d-mon">12月 六</div></div>
+          <div class="day-body">
+            <div class="location">📍 皇后镇 Queenstown</div>
+            <h3>圣诞 · Skyline Luge</h3>
+            <p>Wanaka → Queenstown 1h。<span class="highlight-text">Skyline Luge</span>。圣诞餐厅要早订。</p>
+            <span class="kid-badge">👧 8 岁专区</span>
+            <span class="kid-note"><strong>Luge 贴士：</strong>买 3-ride 套票；先慢速道再快速道。Fergburger 当奖励餐。</span>
+          </div>
+        </div>
+        <div class="day-card featured">
+          <div class="day-date"><div class="d-num">26</div><div class="d-mon">12月 日</div></div>
+          <div class="day-body">
+            <div class="location">📍 皇后镇</div>
+            <h3>喷射快艇</h3>
+            <p><span class="highlight-text">Shotover Jet</span>（身高 109cm+）。不想冲水就改散步或gondola。</p>
+            <span class="kid-badge">👧 8 岁专区</span>
+          </div>
+        </div>
+        <div class="day-card">
+          <div class="day-date"><div class="d-num">27</div><div class="d-mon">12月 一</div></div>
+          <div class="day-body">
+            <div class="location">📍 皇后镇</div>
+            <h3>蒸汽船 + 农场</h3>
+            <p>TSS Earnslaw + Walter Peak，或 Arrowtown。家庭轻松日。</p>
+          </div>
+        </div>
+        <div class="day-card">
+          <div class="day-date"><div class="d-num">28</div><div class="d-mon">12月 二</div></div>
+          <div class="day-body">
+            <div class="location">📍 Glenorchy / 缓冲</div>
+            <h3>湖湾轻驶</h3>
+            <p>往北约 1h 的魔戒取景湖湾，或在镇休息。为明天峡湾养精神。</p>
+          </div>
+        </div>
+        <div class="day-card featured">
+          <div class="day-date"><div class="d-num">29</div><div class="d-mon">12月 三</div></div>
+          <div class="day-body">
+            <div class="location">🚤 Milford Sound</div>
+            <h3>米尔福德峡湾</h3>
+            <p>全天游船。<span class="highlight-text">Mitre Peak + 瀑布冲脸</span>。放在跨年<strong>之前</strong>，比 1/1 早起友好。</p>
+            <span class="kid-badge">👧 8 岁专区</span>
+            <span class="kid-note"><strong>带 binoculars：</strong>海豹在岩石上晒太阳。</span>
+          </div>
+        </div>
+        <div class="day-card">
+          <div class="day-date"><div class="d-num">30</div><div class="d-mon">12月 四</div></div>
+          <div class="day-body">
+            <div class="location">📍 皇后镇</div>
+            <h3>峡湾后休息日</h3>
+            <p>晚起。湖边散步、补充行李。明天跨年。</p>
+          </div>
+        </div>
+        <div class="day-card featured">
+          <div class="day-date"><div class="d-num">31</div><div class="d-mon">12月 五</div></div>
+          <div class="day-body">
+            <div class="location">🎆 皇后镇 · 跨年</div>
+            <h3>瓦卡蒂普湖岸 · 家庭倒计时</h3>
+            <p>不用赶早班机。湖滨散步、<span class="highlight-text">午夜小型烟花</span>。明天中午飞黄金海岸，别熬通宵。</p>
+            <span class="kid-badge">👧 8 岁专区</span>
+            <span class="kid-note"><strong>取舍：</strong>放弃悉尼大海港烟花，换从容跨年。带外套——南岛夜间凉。</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GC + SYDNEY -->
+  <section id="sydney2">
+    <div class="region">
+      <div class="region-header">
+        <div class="region-intro">
+          <div class="days">Chapter 02 · 2 晚 · 主题乐园</div>
+          <h2>黄金海岸 · Movie World + Sea World</h2>
+          <p>皇后镇直飞过来，<strong>跨年后玩乐园再去悉尼</strong>。1/1 午后落地，1/3 上午 Sea World，下午飞悉尼。</p>
+        </div>
+        <img class="region-img" src="images/surfers-paradise.jpg" alt="黄金海岸" loading="lazy" />
+      </div>
+
+      <div class="days-grid">
+        <div class="day-card">
+          <div class="day-date"><div class="d-num">1/1</div><div class="d-mon">1月 六</div></div>
+          <div class="day-body">
+            <div class="location">✈ 皇后镇 → 黄金海岸 · JQ194</div>
+            <h3>跨境直飞 · Surfers 入住</h3>
+            <p>还车后进 <a href="#pp-lounge" style="color:var(--reef);">ZQN Manaia</a>。约 <strong>12:40→13:55</strong>。下午海滩散步，不赶园。</p>
+            <span class="kid-note"><strong>元旦：</strong>跨年夜不要熬太晚。Visitor 600 在 OOL 入境。</span>
+          </div>
+        </div>
+        <div class="day-card featured">
+          <div class="day-date"><div class="d-num">1/2</div><div class="d-mon">1月 日</div></div>
+          <div class="day-body">
+            <div class="location">🎢 Movie World</div>
+            <h3>华纳兄弟电影世界 · 全日</h3>
+            <p>全天 <span class="highlight-text">Warner Bros Movie World</span>——Looney Tunes 区 + 家庭过山车。买 2 日 2 园套票含 Sea World。</p>
+            <span class="kid-badge">👧 8 岁专区</span>
+            <span class="kid-note"><strong>GC 贴士：</strong>Sunscreen + 帽子 + 水壶。</span>
+          </div>
+        </div>
+        <div class="day-card featured">
+          <div class="day-date"><div class="d-num">1/3</div><div class="d-mon">1月 一</div></div>
+          <div class="day-body">
+            <div class="location">🐬 Sea World · ✈ JQ419</div>
+            <h3>海洋世界 · 午后飞悉尼</h3>
+            <p>上午 <span class="highlight-text">Sea World</span>（海豚 + 企鹅）。午后 <strong>JQ419</strong> 黄金海岸→悉尼（约 15:00–17:00，以开售为准）。</p>
+            <span class="kid-badge">👧 8 岁专区</span>
+            <span class="kid-note"><strong>衔接：</strong>国内线好补位。想多玩园可改傍晚班。</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- SYDNEY FINALE -->
+  <section id="sydney-finale">
+    <div class="region">
+      <div class="region-header">
+        <div class="region-intro">
+          <div class="days">Chapter 03 · 悉尼 1 晚</div>
+          <h2>悉尼 · 考拉 · 转樟宜</h2>
+          <p><strong>1/3 黄金海岸飞悉尼</strong> → 1/4 考拉后 <strong>SQ221 飞新加坡</strong>。Visitor 600 已在 1/1 OOL 入境。</p>
+        </div>
+        <img class="region-img" src="images/sydney-opera.jpg" alt="悉尼歌剧院" loading="lazy" />
+      </div>
+      <div class="days-grid">
+        <div class="day-card featured">
+          <div class="day-date"><div class="d-num">1/3</div><div class="d-mon">1月 一</div></div>
+          <div class="day-body">
+            <div class="location">✈ 黄金海岸 → 悉尼 · JQ419</div>
+            <h3>澳国内衔接 · 入住市区</h3>
+            <p>午后抵达，入住 CBD / Darling Harbour。明天早起 Featherdale。</p>
+            <span class="kid-note"><strong>补位：</strong>OOL→SYD 每日多班，比跨塔斯曼好改。</span>
+          </div>
+        </div>
+        <div class="day-card featured">
+          <div class="day-date"><div class="d-num">1/4</div><div class="d-mon">1月 二</div></div>
+          <div class="day-body">
+            <div class="location">🐨 Featherdale · ✈ SQ221</div>
+            <h3>考拉后飞樟宜</h3>
+            <p>上午 Featherdale（09:15/09:45 Encounter）。中午前结束 → 机场 SQ221 约 <strong>16:25→21:25</strong>。歌剧院外观能看就看，看不了留新加坡补地标。</p>
+            <span class="kid-badge">👧 8 岁专区</span>
+            <span class="kid-note"><strong>NSW：</strong>不可抱考拉。行李中午退房寄存或直接托运。</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SYDNEY DAY TRIPS -->
+  <section id="sydney-trips">
+    <div class="section-label">Sydney Surrounds</div>
+    <div class="section-title">悉尼周边 · 远不止歌剧院</div>
+    <p style="color:var(--muted);max-width:680px;margin-bottom:0.5rem;">
+      主题乐园在<strong style="color:var(--text)">1/2–3 黄金海岸</strong>；悉尼收尾以考拉 / 地标为主。蓝山 / Kiama 时间紧可放弃。
+    </p>
+
+    <div class="trips-grid">
+      <div class="trip-card kid-fav">
+        <img src="images/movie-world.jpg" alt="华纳电影世界 黄金海岸" loading="lazy" />
+        <div class="trip-card-body">
+          <div class="trip-meta">✈ 1h · 8 岁主场</div>
+          <h4>黄金海岸 · Movie World + Sea World</h4>
+          <p><strong>1/2–3 两园</strong>——Looney Tunes、海豚秀、家庭过山车。皇后镇直飞过来，再飞悉尼回国。</p>
+        </div>
+      </div>
+      <div class="trip-card">
+        <img src="images/three-sisters.jpg" alt="蓝山三姐妹峰" loading="lazy" />
+        <div class="trip-card-body">
+          <div class="trip-meta">🚂 2h 火车 · 备选</div>
+          <h4>蓝山 Blue Mountains</h4>
+          <p>Scenic World <strong>52° 陡铁路</strong> + 空中缆车。方案 C 已改 GC 主题乐园，时间够再考虑。</p>
+        </div>
+      </div>
+      <div class="trip-card">
+        <img src="images/kiama.jpg" alt="Kiama 喷水洞" loading="lazy" />
+        <div class="trip-card-body">
+          <div class="trip-meta">🚂 2h 火车 · 南线</div>
+          <h4>Kiama 喷水洞</h4>
+          <p>南太平洋海浪从岩石喷出，最高 25m。方案 C 已排 GC，Kiama 作<strong>备选</strong>。</p>
+        </div>
+      </div>
+      <div class="trip-card">
+        <img src="images/coastal-walk.jpg" alt="皇家国家公园海岸" loading="lazy" />
+        <div class="trip-card-body">
+          <div class="trip-meta">🚂+⛴ 1.5h · 带娃首选</div>
+          <h4>皇家国家公园 · Wattamolla</h4>
+          <p>淡水和海水交汇的泻湖，孩子可以游泳。Cronulla 火车 + Bundeena 渡轮，或租车走 Grand Pacific Drive 海崖公路。</p>
+        </div>
+      </div>
+      <div class="trip-card">
+        <img src="images/hunter-valley.jpg" alt="猎人谷" loading="lazy" />
+        <div class="trip-card-body">
+          <div class="trip-meta">🚗 2.5h · 需租车/跟团</div>
+          <h4>猎人谷 Hunter Valley</h4>
+          <p>澳洲最老葡萄酒区。Hunter Valley Gardens 主题花园 + 巧克力店 + 热气球（清晨）。大人品酒，小孩逛花园。</p>
+        </div>
+      </div>
+      <div class="trip-card kid-fav">
+        <img src="images/koala.jpg" alt="考拉" loading="lazy" />
+        <div class="trip-card-body">
+          <div class="trip-meta">🚗 45min · 8 岁尖叫项目</div>
+          <h4>Featherdale 野生动物园</h4>
+          <p><strong>抱考拉官方照</strong> + 手喂袋鼠。比 Taronga 更近距离，排队短。1/4 半日刚好。</p>
+        </div>
+      </div>
+      <div class="trip-card">
+        <img src="images/luna-park.jpg" alt="Luna Park 悉尼" loading="lazy" />
+        <div class="trip-card-body">
+          <div class="trip-meta">🎡 渡轮 15min · 游乐园</div>
+          <h4>Luna Park 月神公园</h4>
+          <p>海港边复古乐园，笑脸大门超上镜。Hair Raiser 过山车 + Coney Island 室内馆。建议 <strong>1/5</strong> 半日。</p>
+        </div>
+      </div>
+      <div class="trip-card">
+        <img src="images/sea-life.jpg" alt="SEA LIFE 悉尼水族馆" loading="lazy" />
+        <div class="trip-card-body">
+          <div class="trip-meta">🐧 市区 · 雨天备选</div>
+          <h4>SEA LIFE 悉尼水族馆</h4>
+          <p>海底隧道 + 企鹅馆 + 海马区。Darling Harbour，和 Wild Life Sydney（袋鼠）联票划算。下雨天的救星。</p>
+        </div>
+      </div>
+      <div class="trip-card">
+        <img src="images/manly.jpg" alt="Manly 海滩" loading="lazy" />
+        <div class="trip-card-body">
+          <div class="trip-meta">⛴ 30min 渡轮 · 零门槛</div>
+          <h4>Manly 海滩 + Shelly Beach</h4>
+          <p>从 Circular Quay 渡轮穿越海港，Manly 主海滩游泳，步行 10min 到 Shelly Beach 浮潜——新手友好。推荐 <strong>1/4 下午或 1/5</strong>。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHOTO BREAK -->
+  <div class="photo-break" style="background-image:url('images/marina-bay-night.jpg')">
+    <blockquote>「红眼落地，先在新加坡把节奏找回来。」</blockquote>
+  </div>
+
+  <!-- SINGAPORE -->
+  <section id="singapore">
+    <div class="region">
+      <div class="region-header">
+        <img class="region-img" src="images/marina-bay-night.jpg" alt="新加坡滨海湾夜景" loading="lazy" />
+        <div class="region-intro">
+          <div class="days">Chapter 04 · 新加坡 · 回家停 2 晚</div>
+          <h2>樟宜落地 · 2 日具体行程（8 岁友好）</h2>
+          <p>
+            1/4 下午 <strong>SQ221</strong> 自悉尼飞来 → 约 <strong>21:25</strong> 落地 → <strong>1/5</strong> 花园全日 → 1/6 夜 <strong>SQ636</strong> 回羽田。
+            节奏：<strong>上午 PP/出门 · 20:30 前回酒店</strong>。不用赶早班机去凯恩斯。
+          </p>
+          <p style="margin-top:0.75rem;font-size:0.88rem;color:var(--reef);">
+            🏨 连住 2 晚 · <strong>Marina Bay 片区</strong> · 优先 Amex THC
+          </p>
+        </div>
+      </div>
+
+      <div class="days-grid">
+        <div class="day-card featured">
+          <div class="day-date"><div class="d-num">1/4</div><div class="d-mon">1月 二</div></div>
+          <div class="day-body">
+            <div class="location">✈ 悉尼 → 樟宜 · SQ221</div>
+            <h3>傍晚抵达 · 入住 Marina Bay</h3>
+            <p>考拉结束后飞。约 <strong>16:25→21:25</strong>。入关取行李，Grab 去酒店。若 Jewel Lounge 仍开可先洗澡。</p>
+            <span class="kid-note"><strong>行李：</strong>国际线自取，不要指望直挂到羽田。</span>
+          </div>
+        </div>
+        <div class="day-card featured">
+          <div class="day-date"><div class="d-num">1/5</div><div class="d-mon">1月 三</div></div>
+          <div class="day-body">
+            <div class="location">🌴 滨海湾花园 · 灯光秀</div>
+            <h3>Cloud Forest · 超级树 · Jewel 补刷</h3>
+            <p>上午双馆（室内空调）· 下午 Jewel 雨漩涡 / Canopy 网桥或河川生态园 · 傍晚 <strong>Garden Rhapsody</strong> 免费灯光秀。</p>
+            <span class="kid-badge">👧 8 岁专区</span>
+            <span class="kid-note"><strong>从容：</strong>明天晚上才飞，不必 05:30 起床。</span>
+          </div>
+        </div>
+        <div class="day-card featured">
+          <div class="day-date"><div class="d-num">1/6</div><div class="d-mon">1月 四</div></div>
+          <div class="day-body">
+            <div class="location">✈ 樟宜 → 羽田 · SQ636</div>
+            <h3>缓冲日 · 红眼回家</h3>
+            <p>上午酒店泳池 / 鱼尾狮补拍。傍晚 <a href="#pp-lounge" style="color:var(--reef);">SATS Premier</a> → 约 <strong>22:50</strong> 起飞 → 翌 06:20 羽田。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="sg-schedule-wrap" id="sg-schedule">
+        <h3>📅 新加坡 · 逐时行程表</h3>
+        <p class="sg-sub">1/4–5 住 Marina Bay · 全程 Grab/MRT · 1/4 夜落地先睡觉，花园放 1/5</p>
+
+        <h4 style="font-size:0.9rem;color:var(--text);margin:1.25rem 0 0.75rem;">Day 1 · 1/5（三）· 花园 + Jewel</h4>
+        <table class="flight-table sg-schedule-table">
+          <tbody>
+            <tr><td>09:00</td><td>酒店早餐 / 晚起 · 不赶红眼 Recovery</td></tr>
+            <tr><td>10:00</td><td>Grab 或步行 → <strong>Gardens by the Bay</strong> 双馆</td></tr>
+            <tr><td>12:30</td><td>Satay by the Bay 午餐 · 或回酒店泳池</td></tr>
+            <tr><td>14:30</td><td>Jewel <strong>Rain Vortex</strong> + 可选 Canopy 网桥 · 或河川生态园</td></tr>
+            <tr><td>17:30</td><td>回滨海湾 · Supertree Grove · 占灯光秀位</td></tr>
+            <tr><td>19:45</td><td><strong>Garden Rhapsody</strong> 超级树免费灯光秀</td></tr>
+            <tr><td>20:30</td><td>晚餐 · Jumbo / Lau Pa Sat · 回酒店</td></tr>
+          </tbody>
+        </table>
+
+        <h4 style="font-size:0.9rem;color:var(--text);margin:1.5rem 0 0.75rem;">Day 2 · 1/6（四）· 缓冲 + 红眼回家</h4>
+        <table class="flight-table sg-schedule-table">
+          <tbody>
+            <tr><td>上午</td><td>酒店晚起 · 泳池 · 鱼尾狮补拍</td></tr>
+            <tr><td>15:00</td><td>退房 · 行李可寄放或直接带去机场</td></tr>
+            <tr><td>18:30</td><td>Grab → 樟宜 T3 · SATS Premier（PP 晚饭/淋浴）</td></tr>
+            <tr><td>22:50</td><td>SQ636 起飞 → 翌 06:20 羽田</td></tr>
+          </tbody>
+        </table>
+
+        <h4 style="font-size:0.9rem;color:var(--gold);margin:1.5rem 0 0.75rem;">🏨 酒店推荐（连住 1/4–5）</h4>
+        <div class="sg-hotel-picks">
+          <div class="biz-feat">
+            <strong>首选 · Marina Bay 步行圈</strong>
+            <span><strong>Parkroyal Collection Marina Bay</strong>（泳池好）· <strong>Marina Bay Sands</strong>（顶楼泳池另购票）· 走 10min 到 Gardens</span>
+          </div>
+          <div class="biz-feat">
+            <strong>备选 · Orchard 地铁枢纽</strong>
+            <span><strong>Oasia Hotel Novena</strong>（高层泳池）· <strong>YOTEL Orchard</strong>（紧凑省钱）· 去机场 / 河川生态园都方便</span>
+          </div>
+          <div class="biz-feat">
+            <strong>交通</strong>
+            <span>机场→市区：<strong>Grab 约 SGD 25–35</strong> · 或 MRT 绿线转市区 · 娃走累就 Grab，别硬撑地铁换乘</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="trips-grid" style="margin-top:2rem;">
+        <div class="trip-card kid-fav">
+          <img src="images/jewel-rain-vortex.jpg" alt="Jewel 樟宜 Rain Vortex" loading="lazy" />
+          <div class="trip-card-body">
+            <div class="trip-meta">1/5 · Jewel / 花园</div>
+            <h4>Jewel · Rain Vortex</h4>
+            <p>40 米高室内瀑布。Canopy Park 弹跳网（另购票）——像走在树上。</p>
+          </div>
+        </div>
+        <div class="trip-card kid-fav">
+          <img src="images/gardens-by-the-bay.jpg" alt="滨海湾花园" loading="lazy" />
+          <div class="trip-card-body">
+            <div class="trip-meta">1/5 · 全日 · 傍晚灯光秀</div>
+            <h4>Gardens by the Bay</h4>
+            <p>Cloud Forest 室内「云山」+ 超级树 Skyway。19:45/20:45 免费灯光秀。</p>
+          </div>
+        </div>
+        <div class="trip-card">
+          <img src="images/river-safari.jpg" alt="河川生态园" loading="lazy" />
+          <div class="trip-card-body">
+            <div class="trip-meta">1/5 · 备选</div>
+            <h4>河川生态园 · 亚马逊漂流</h4>
+            <p>Boat Ride 看海牛、卡皮巴拉。比 Night Safari 更适合 8 岁 + 早休息。</p>
+          </div>
+        </div>
+        <div class="trip-card">
+          <div class="trip-card-body" style="padding-top:1.5rem;">
+            <div class="trip-meta">1/4 夜或 1/6 · Priority Pass</div>
+            <h4>Jewel / SATS · 到达或出发用</h4>
+            <p>1/4 夜若 Lounge 仍开可洗；1/6 出发用 SATS Premier。详见 PP 表。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="photo-break" style="background-image:url('images/reef-turtle.jpg')">
+    <blockquote>「海底是另一个宇宙，南岛是另一个星球。」</blockquote>
+  </div>
+
+  <!-- CAIRNS -->
+  <section id="cairns">
+    <div class="region">
+      <div class="plan-banner" style="margin-bottom:1.5rem;text-align:left;">大堡礁仍不走。主线已含回家新加坡，见 <a href="#singapore" style="color:var(--reef);">樟宜 2 晚</a>。以下凯恩斯仅作备选。</div>
+      <div class="region-header">
+        <div class="region-intro">
+          <div class="days">备选 · 凯恩斯 · 已不走</div>
+          <h2>凯恩斯 · 大堡礁</h2>
+          <p>12/21 傍晚落地，<strong>2 晚精简版</strong>——外礁 1 全日 + 缓冲；库兰达 / 绿岛改作「若多住可补」。换新加坡 2 日的合理取舍。</p>
+        </div>
+        <img class="region-img" src="images/reef-turtle.jpg" alt="大堡礁" loading="lazy" />
+      </div>
+
+      <div class="days-grid">
+        <div class="day-card">
+          <div class="day-date"><div class="d-num">21</div><div class="d-mon">12月 二</div></div>
+          <div class="day-body">
+            <div class="location">✈ 傍晚抵达 · 凯恩斯</div>
+            <h3>自新加坡飞来 · 热带落地</h3>
+            <p>17:05 前后落地。Esplanade lagoon 游个泳，早点睡——明天外礁全日，07:00 前别排活动。</p>
+          </div>
+        </div>
+
+        <div class="day-card featured">
+          <div class="day-date"><div class="d-num">22</div><div class="d-mon">12月 三</div></div>
+          <div class="day-body">
+            <div class="location">🐠 外海大堡礁</div>
+            <h3>Reef Magic / Quicksilver 外礁一日游</h3>
+            <p>全天游船，含 <span class="highlight-text">浮潜 + 半潜水艇 + 玻璃底船</span>。2 晚版<strong>只保留外礁</strong>——库兰达 Skyrail 改备选。SPF50+ 防晒 + 晕船药。</p>
+            <span class="kid-badge">👧 8 岁专区</span>
+            <span class="kid-note"><strong> Reef Magic：</strong>8 岁可浮潜（需成人陪同）；不敢下水就半潜水艇。今晚早睡，明天 09:40 JQ893 飞黄金海岸。</span>
+          </div>
+        </div>
+
+        <div class="day-card featured">
+          <div class="day-date"><div class="d-num">23</div><div class="d-mon">12月 四</div></div>
+          <div class="day-body">
+            <div class="location">✈ CNS → OOL · JQ893</div>
+            <h3>国内直飞黄金海岸</h3>
+            <p>约 <strong>09:40→11:55</strong>，比旧版 07:00 国际线从容。中午入住 Surfers，泳池 + 海滩适应——明天 Movie World。</p>
+          </div>
+        </div>
+      </div>
+
+      <details style="margin-top:1.5rem;color:var(--muted);font-size:0.85rem;">
+        <summary style="cursor:pointer;color:var(--reef);font-weight:500;">🌿 凯恩斯备选（若改回 4 晚版）</summary>
+        <ul style="margin:0.75rem 0 0 1.25rem;line-height:1.8;">
+          <li><strong>12/21</strong> Skyrail + 库兰达 Kuranda 蝴蝶园</li>
+          <li><strong>12/22</strong> 外礁全日</li>
+          <li><strong>12/23 前</strong> Green Island 半日缓冲</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <section id="book">
+    <div class="section-label">Action Items</div>
+    <div class="section-title">抢票 & 预订里程碑</div>
+
+    <div class="milestones">
+      <ul class="milestone-list">
+        <li>
+          <div class="date-box gold">2027 夏航季</div>
+          <div><strong>纽航公布 NRT–CHC 即订票 A</strong><br />NZ52 + Skycouch · 3 人 · Amex 付 · 须确认 2027/12 仍飞（公开班表目前到 2027/5/8）</div>
+        </li>
+        <li>
+          <div class="date-box">2027/01</div>
+          <div>约 <strong>1/16 09:00 JST</strong> · ANA 片道特典 SQ636（票 E · 1/6 樟宜→羽田）</div>
+        </li>
+        <li>
+          <div class="date-box">2027/02</div>
+          <div>约 <strong>2 上旬</strong> · JQ194 皇后镇→黄金海岸 + JQ419 黄金海岸→悉尼开售即订（票 B、C）</div>
+        </li>
+        <li>
+          <div class="date-box">2027/02–03</div>
+          <div><strong>订会售罄的游船</strong>：12/29 Milford Sound<br />
+            完整表见 <a href="#park-book" style="color:var(--reef);">公园 · 景点预约</a></div>
+        </li>
+        <li>
+          <div class="date-box">2027/05</div>
+          <div><strong>申请新西兰 Visitor Visa + 澳洲 Visitor 600</strong><br />各 3 人 · 直飞 CHC 不能靠 NZeTA-from-AU trial</div>
+        </li>
+        <li>
+          <div class="date-box">2027/10</div>
+          <div>订住宿（<strong>GC 1/1–2</strong> · 悉尼 1/3–5）· 观星 / Shotover / Luge / Movie World 套票 · 南岛租车<br /><span class="hotel-tier">皇后镇 12/31 可 2027/3–4 可退占位</span></div>
+        </li>
+        <li>
+          <div class="date-box coral">2027/11</div>
+          <div><strong>复核 NZ52 时刻 + 签证获批</strong><br />
+            座位图确认 Skycouch 仍在该航班 · 详见 <a href="#booking-misc" style="color:var(--reef);">签证 Tab</a></div>
+        </li>
+        <li>
+          <div class="date-box">2027/12/18</div>
+          <div>✈ 成田出发！</div>
+        </li>
+      </ul>
+
+      <div class="seat-strategy">
+        <h3>✈ 开票备忘</h3>
+        <p>
+          去程是<strong>纽航现金 + Skycouch</strong>；回家 SQ221 现金 + SQ636 特典エコノミー。开票后纽航 App 确认沙发座、ANA/SQ App 选回程邻座。
+          8 岁可申请儿童餐（NZ / ANA 均提前 24h+）。
+        </p>
+        <p class="note">※ 座位编号因 246/215 两种布局而异，上机前在 ANA App 再确认一次。不可在线选座时，日文话术：「8歳の子供が同行します。隣接またはご家族が見守れる席をお願いします。」</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>南岛直飞 18 日家庭冒险 · <strong>2027/12/18 – 2028/1/6</strong> · 方案 F · NZ52 Skycouch</p>
+    <p style="margin-top:0.5rem;">图片：Wikimedia Commons（本地缓存于 images/）· 航班时刻仅供参考，以开票日为准</p>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script>
+    document.querySelectorAll('img').forEach(img => {
+      img.addEventListener('error', function () {
+        if (!this.dataset.fallback) {
+          this.dataset.fallback = '1';
+          this.src = 'images/sydney-opera.jpg';
+        }
+      });
+    });
+
+    const cards = document.querySelectorAll('.day-card');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 60);
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    cards.forEach(c => observer.observe(c));
+
+    (function initFx() {
+      const CUR = [
+        { code: 'JPY', name: '日元', symbol: '¥' },
+        { code: 'SGD', name: '新币', symbol: 'S$' },
+        { code: 'AUD', name: '澳元', symbol: 'A$' },
+        { code: 'NZD', name: '纽币', symbol: 'NZ$' },
+        { code: 'CNY', name: '人民币', symbol: '¥' },
+      ];
+      const FALLBACK = { JPY: 1, SGD: 0.0086, AUD: 0.01, NZD: 0.011, CNY: 0.048 };
+
+      const amountEl = document.getElementById('fx-amount');
+      const chipsEl = document.getElementById('fx-chips');
+      const gridEl = document.getElementById('fx-grid');
+      const metaEl = document.getElementById('fx-meta');
+      const pairEl = document.getElementById('fx-pair');
+      const presetsEl = document.getElementById('fx-presets');
+      if (!amountEl || !chipsEl || !gridEl) return;
+
+      let rates = { ...FALLBACK };
+      let base = 'JPY';
+
+      function fmt(code, n) {
+        if (!Number.isFinite(n)) return '—';
+        const digits = code === 'JPY' ? 0 : (n >= 1000 ? 0 : 2);
+        return new Intl.NumberFormat('zh-CN', {
+          minimumFractionDigits: digits,
+          maximumFractionDigits: digits,
+        }).format(n);
+      }
+
+      function toJpy(amount, from) {
+        const r = rates[from] || 0;
+        return r ? amount / r : 0;
+      }
+
+      function fromJpy(jpy, to) {
+        return jpy * (rates[to] || 0);
+      }
+
+      function renderChips() {
+        chipsEl.innerHTML = CUR.map(c =>
+          `<button type="button" class="fx-chip${c.code === base ? ' is-on' : ''}" data-code="${c.code}">${c.code} ${c.name}</button>`
+        ).join('');
+      }
+
+      function renderPresets() {
+        const sets = {
+          JPY: [1000, 3000, 10000, 100000],
+          SGD: [10, 50, 100, 200],
+          AUD: [10, 50, 100, 200],
+          NZD: [10, 50, 100, 200],
+          CNY: [50, 100, 500, 1000],
+        };
+        const cur = CUR.find(c => c.code === base);
+        presetsEl.innerHTML = (sets[base] || []).map(n =>
+          `<button type="button" class="fx-preset" data-n="${n}">${cur.symbol}${fmt(base, n)}</button>`
+        ).join('');
+      }
+
+      function render() {
+        const amount = parseFloat(amountEl.value);
+        const jpy = toJpy(Number.isFinite(amount) ? amount : 0, base);
+        gridEl.innerHTML = CUR.filter(c => c.code !== base).map(c => {
+          const val = fromJpy(jpy, c.code);
+          return `<button type="button" class="fx-card" data-code="${c.code}" title="改用 ${c.name} 作为原币">
+            <div class="fx-code">${c.code}</div>
+            <div class="fx-val">${c.symbol}${fmt(c.code, val)}</div>
+            <div class="fx-name">${c.name}</div>
+          </button>`;
+        }).join('');
+
+        const aud = rates.AUD ? (1 / rates.AUD) : 0;
+        const sgd = rates.SGD ? (1 / rates.SGD) : 0;
+        const nzd = rates.NZD ? (1 / rates.NZD) : 0;
+        pairEl.textContent =
+          `参考：1 AUD ≈ ¥${fmt('JPY', aud)}　·　1 SGD ≈ ¥${fmt('JPY', sgd)}　·　1 NZD ≈ ¥${fmt('JPY', nzd)}　·　点结果可改原币`;
+      }
+
+      function setBase(code) {
+        if (code === base) return;
+        const amount = parseFloat(amountEl.value);
+        if (Number.isFinite(amount) && amount > 0) {
+          amountEl.value = String(Math.round(fromJpy(toJpy(amount, base), code) * 100) / 100);
+        }
+        base = code;
+        renderChips();
+        renderPresets();
+        render();
+      }
+
+      chipsEl.addEventListener('click', e => {
+        const btn = e.target.closest('[data-code]');
+        if (btn) setBase(btn.dataset.code);
+      });
+      gridEl.addEventListener('click', e => {
+        const btn = e.target.closest('[data-code]');
+        if (btn) setBase(btn.dataset.code);
+      });
+      presetsEl.addEventListener('click', e => {
+        const btn = e.target.closest('[data-n]');
+        if (!btn) return;
+        amountEl.value = btn.dataset.n;
+        render();
+      });
+      amountEl.addEventListener('input', render);
+
+      renderChips();
+      renderPresets();
+      render();
+
+      fetch('https://api.frankfurter.app/latest?from=JPY&to=SGD,AUD,NZD,CNY')
+        .then(r => { if (!r.ok) throw new Error('fx'); return r.json(); })
+        .then(data => {
+          if (!data || !data.rates) throw new Error('fx');
+          rates = { JPY: 1, ...data.rates };
+          metaEl.textContent = `实时汇率 · ${data.date} · 欧洲央行`;
+          metaEl.className = 'fx-meta is-live';
+          render();
+        })
+        .catch(() => {
+          metaEl.textContent = '离线备用汇率 · 1 AUD ≈ ¥100';
+          metaEl.className = 'fx-meta is-fallback';
+          render();
+        });
+    })();
+
+    (function initBookingTabs() {
+      const hub = document.getElementById('booking-hub');
+      if (!hub) return;
+      const btns = hub.querySelectorAll('.booking-tab-btn');
+      const panels = hub.querySelectorAll('.booking-tab-panel');
+      const tabIds = ['flights', 'hotels', 'parks', 'cards', 'misc'];
+
+      function activate(tab) {
+        if (!tabIds.includes(tab)) tab = 'flights';
+        btns.forEach(b => {
+          const on = b.dataset.tab === tab;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        panels.forEach(p => {
+          const on = p.id === 'booking-' + tab;
+          p.classList.toggle('is-active', on);
+          if (on) p.removeAttribute('hidden');
+          else p.setAttribute('hidden', '');
+        });
+      }
+
+      btns.forEach(b => {
+        b.addEventListener('click', () => {
+          activate(b.dataset.tab);
+          history.replaceState(null, '', '#booking-' + b.dataset.tab);
+        });
+      });
+
+      function routeFromHash() {
+        const h = location.hash.replace('#', '');
+        if (tabIds.includes(h.replace('booking-', ''))) {
+          activate(h.replace('booking-', ''));
+          return;
+        }
+        if (h === 'flight-booking' || h === 'flight-alts' || h === 'hnd-sin-alts' || h === 'booking-hub') {
+          activate('flights');
+        }
+        if (h === 'pp-lounge') {
+          activate('cards');
+        }
+        if (h === 'park-book') {
+          activate('parks');
+        }
+      }
+
+      routeFromHash();
+      window.addEventListener('hashchange', routeFromHash);
+
+      document.querySelectorAll('a[href^="#booking-"], a[href="#pp-lounge"], a[href="#park-book"]').forEach(a => {
+        a.addEventListener('click', () => {
+          const href = a.getAttribute('href').replace('#', '');
+          if (href === 'pp-lounge') {
+            activate('cards');
+            return;
+          }
+          if (href === 'park-book') {
+            activate('parks');
+            return;
+          }
+          const tab = href.replace('booking-', '');
+          if (tabIds.includes(tab)) activate(tab);
+        });
+      });
+    })();
+
+    document.querySelectorAll('.kid-card').forEach((c, i) => {
+      c.style.opacity = '0';
+      c.style.transform = 'translateY(16px)';
+      c.style.transition = `opacity 0.5s ${i * 0.05}s ease, transform 0.5s ${i * 0.05}s ease`;
+    });
+    const kidObs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.style.opacity = '1';
+          e.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.kid-card').forEach(c => kidObs.observe(c));
+
+    /* ── Trip map ── */
+    (function initTripMap() {
+      const mapEl = document.getElementById('trip-map');
+      if (!mapEl || typeof L === 'undefined') return;
+
+      const places = [
+        { id: 'nrt', name: '东京 · 成田 NRT', date: '12/18 夜 · NZ52', lat: 35.7647, lng: 140.3864, views: ['all'], type: 'main', label: '✈', note: 'Skycouch 红眼直飞基督城 · 21:40 起飞' },
+        { id: 'chc', name: '基督城 Christchurch', date: '12/19 午抵 · 取车', lat: -43.5320, lng: 172.6306, views: ['all', 'south'], type: 'main', label: '1', note: '约 12:50 落地 · 机场取 SUV · 当晚住基督城' },
+        { id: 'tekapo', name: '蒂卡波 Lake Tekapo', date: '12/20–21 · 2 晚', lat: -44.0047, lng: 170.4775, views: ['all', 'south'], type: 'main', label: '2', note: '好牧羊人教堂 · 12/21 夜 Dark Sky 观星' },
+        { id: 'cook', name: '库克山 Mt Cook', date: '12/22', lat: -43.7340, lng: 170.0980, views: ['all', 'south'], type: 'main', label: '3', note: '普卡基湖 + Hooker Valley 平路徒步' },
+        { id: 'wanaka', name: '瓦纳卡 Wanaka', date: '12/23–24 · 2 晚', lat: -44.6932, lng: 169.1321, views: ['all', 'south'], type: 'main', label: '4', note: 'That Wanaka Tree + Puzzling World' },
+        { id: 'zqn', name: '皇后镇 Queenstown', date: '12/25–31 · 跨年', lat: -45.0312, lng: 168.6626, views: ['all', 'south'], type: 'main', label: '5', note: 'Luge / Shotover / 12/31 湖岸跨年 · 1/1 JQ194 离开' },
+        { id: 'glenorchy', name: 'Glenorchy', date: '12/28 轻驶', lat: -44.8503, lng: 168.3884, views: ['south'], type: 'side', label: '·', note: '皇后镇往北约 1h · 魔戒取景湖湾' },
+        { id: 'milford', name: '米尔福德峡湾', date: '12/29 游船', lat: -44.6167, lng: 167.8667, views: ['all', 'south'], type: 'side', label: '★', note: '跨年前全日游船 · 约 07:00 自皇后镇出发' },
+        { id: 'ool', name: '黄金海岸 Gold Coast', date: '1/1–2 · 2 晚', lat: -28.0027, lng: 153.4144, views: ['all', 'goldcoast'], type: 'main', label: '6', note: 'JQ194 午后抵达 Surfers · Visitor 600 在此入境' },
+        { id: 'oolapt', name: '黄金海岸机场 OOL', date: '1/1 到 · 1/3 飞悉尼', lat: -28.1644, lng: 153.5056, views: ['goldcoast'], type: 'side', label: '✈', note: 'Coolangatta · 1/3 午后 JQ419' },
+        { id: 'movieworld', name: 'Warner Bros Movie World', date: '1/2 全日', lat: -27.9069, lng: 153.3130, views: ['goldcoast'], type: 'side', label: '·', note: 'Looney Tunes + 家庭过山车 · 2 日 2 园套票' },
+        { id: 'seaworld', name: 'Sea World 黄金海岸', date: '1/3 上午', lat: -27.9572, lng: 153.4255, views: ['goldcoast'], type: 'side', label: '·', note: '海豚 + 企鹅 · 午后赶飞悉尼' },
+        { id: 'syd', name: '悉尼 Sydney', date: '1/3 1 晚 · 1/4 飞樟宜', lat: -33.8688, lng: 151.2093, views: ['all', 'sydney'], type: 'main', label: '7', note: 'JQ419 午后飞入 · 1/4 SQ221 去新加坡' },
+        { id: 'opera', name: '悉尼歌剧院 · Circular Quay', date: '1/4 若来得及', lat: -33.8568, lng: 151.2153, views: ['sydney'], type: 'side', label: '·', note: '考拉后赶飞机，时间紧可放弃' },
+        { id: 'featherdale', name: 'Featherdale 野生动物园', date: '1/4 上午考拉', lat: -33.7556, lng: 150.8694, views: ['sydney'], type: 'side', label: '·', note: 'NSW 不可抱考拉 · Encounter 须预约 · 随后去机场' },
+        { id: 'sin', name: '新加坡 · 樟宜 SIN', date: '1/4–5 · 回家停 2 晚', lat: 1.3521, lng: 103.8198, views: ['all', 'singapore'], type: 'main', label: '8', note: 'SQ221 夜抵 · Marina Bay · 1/6 SQ636 回羽田' },
+        { id: 'jewel', name: 'Jewel Changi', date: '1/5 雨漩涡', lat: 1.3603, lng: 103.9898, views: ['singapore'], type: 'side', label: '·', note: '室内瀑布 + Canopy 网桥' },
+        { id: 'gardens', name: 'Gardens by the Bay', date: '1/5 全日', lat: 1.2816, lng: 103.8636, views: ['singapore'], type: 'side', label: '·', note: 'Cloud Forest + 超级树灯光秀' },
+        { id: 'hnd', name: '东京 · 羽田 HND', date: '1/7 约 06:20 抵达', lat: 35.5494, lng: 139.7798, views: ['all'], type: 'main', label: '⌂', note: 'SQ636 红眼回国' },
+        { id: 'bondi', name: 'Bondi Beach', date: '本行程已无整日', lat: -33.8915, lng: 151.2767, views: ['sydney'], type: 'side', label: '·', note: '悉尼只住 1 晚 · 时间不够可放弃' },
+        { id: 'manly', name: 'Manly 海滩', date: '本行程已无整日', lat: -33.7969, lng: 151.2878, views: ['sydney'], type: 'side', label: '·', note: '改回家程新加坡' },
+        { id: 'luna', name: 'Luna Park 月神公园', date: '备选', lat: -33.8476, lng: 151.2098, views: ['sydney'], type: 'side', label: '·', note: '时间紧可放弃' },
+        { id: 'bluemts', name: '蓝山 Blue Mountains', date: '备选 · 时间紧可放弃', lat: -33.7126, lng: 150.3114, views: ['sydney'], type: 'side', label: '·', note: 'Scenic World · 本行程收尾日偏紧' },
+        { id: 'kiama', name: 'Kiama 喷水洞', date: '备选', lat: -34.6711, lng: 150.8540, views: ['sydney'], type: 'side', label: '·', note: '南线火车约 2h' },
+        { id: 'hunter', name: '猎人谷 Hunter Valley', date: '周边备选', lat: -32.7925, lng: 151.2744, views: ['sydney'], type: 'side', label: '·', note: '需租车或跟团 · 约 2.5h' },
+      ];
+
+      const viewBounds = {
+        all: [[-48, 102], [38, 176]],
+        south: [[-46.4, 167.35], [-43.15, 173.15]],
+        goldcoast: [[-28.22, 153.22], [-27.82, 153.56]],
+        sydney: [[-34.85, 150.25], [-32.65, 151.55]],
+        singapore: [[1.22, 103.78], [1.42, 104.05]],
+      };
+
+      const viewCaptions = {
+        all: '方案 F′：成田 NZ52 → 南岛 → 黄金海岸 → 悉尼 1 晚 → 新加坡 2 晚 → 羽田',
+        south: '12/19 基督城取车 → 蒂卡波 → 库克山 → 瓦纳卡 → 皇后镇跨年 → 12/29 米尔福德',
+        goldcoast: '1/1 JQ194 抵达 → 1/2 Movie World → 1/3 Sea World 后 JQ419 飞悉尼',
+        sydney: '1/3 飞入 → 1/4 上午 Featherdale → 下午 SQ221 去樟宜',
+        singapore: '1/4 夜抵 → 1/5 花园 / Jewel → 1/6 SQ636 回羽田',
+      };
+
+      const flightPaths = [
+        { views: ['all'], coords: [[35.7647, 140.3864], [-4.0, 156.4], [-43.4894, 172.5322]], dash: '6 8' },
+        { views: ['all', 'goldcoast'], coords: [[-45.0211, 168.7391], [-28.1644, 153.5056]], dash: '6 8' },
+        { views: ['all', 'goldcoast', 'sydney'], coords: [[-28.1644, 153.5056], [-33.9399, 151.1753]], dash: '6 8' },
+        { views: ['all', 'sydney', 'singapore'], coords: [[-33.9399, 151.1753], [1.3644, 103.9915]], dash: '6 8' },
+        { views: ['all', 'singapore'], coords: [[1.3644, 103.9915], [35.5494, 139.7798]], dash: '8 10' },
+      ];
+
+      const drivePaths = [
+        {
+          views: ['all', 'south'],
+          coords: [
+            [-43.5320, 172.6306],
+            [-44.0047, 170.4775],
+            [-43.7340, 170.0980],
+            [-44.6932, 169.1321],
+            [-45.0312, 168.6626],
+          ],
+        },
+        {
+          views: ['south'],
+          coords: [[-45.0312, 168.6626], [-44.8503, 168.3884]],
+          dash: '4 8',
+        },
+        {
+          views: ['all', 'south'],
+          coords: [[-45.0312, 168.6626], [-44.6167, 167.8667]],
+          dash: '4 8',
+        },
+      ];
+
+      const map = L.map('trip-map', { scrollWheelZoom: true, zoomControl: true });
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+        attribution: '&copy; OpenStreetMap &copy; CARTO',
+        subdomains: 'abcd',
+        maxZoom: 19,
+      }).addTo(map);
+
+      const markerLayer = L.layerGroup().addTo(map);
+      const flightLayer = L.layerGroup().addTo(map);
+      const driveLayer = L.layerGroup().addTo(map);
+      const markers = new Map();
+
+      function popupHtml(p) {
+        const gmaps = `https://www.google.com/maps?q=${p.lat},${p.lng}`;
+        return `<div class="map-popup"><h4>${p.name}</h4><div class="mp-date">${p.date}</div><p>${p.note || ''}</p><a href="${gmaps}" target="_blank" rel="noopener">Google Maps 导航 →</a></div>`;
+      }
+
+      function makeIcon(p) {
+        const cls = p.type === 'main' ? 'main' : 'side';
+        return L.divIcon({
+          className: '',
+          html: `<div class="map-marker ${cls}">${p.label}</div>`,
+          iconSize: cls === 'main' ? [28, 28] : [22, 22],
+          iconAnchor: cls === 'main' ? [14, 14] : [11, 11],
+        });
+      }
+
+      places.forEach(p => {
+        const m = L.marker([p.lat, p.lng], { icon: makeIcon(p) })
+          .bindPopup(popupHtml(p));
+        markers.set(p.id, m);
+      });
+
+      function lineStyle(color, dash) {
+        return { color, weight: 2.5, opacity: 0.75, dashArray: dash || null };
+      }
+
+      const flightLines = flightPaths.map(f => ({
+        ...f,
+        layer: L.polyline(f.coords, lineStyle('#ff6b4a', f.dash)),
+      }));
+      const driveLines = drivePaths.map(d => ({
+        ...d,
+        layer: L.polyline(d.coords, lineStyle('#ff9ecf', d.dash || null)),
+      }));
+
+      const placeListEl = document.getElementById('map-place-list');
+      const placeCaptionEl = document.getElementById('map-place-caption');
+
+      function renderPlaceList(view) {
+        const visible = places.filter(p => p.views.includes(view));
+        if (placeCaptionEl) placeCaptionEl.textContent = viewCaptions[view] || '按出行日期排列';
+        placeListEl.innerHTML = visible.map(p => `
+          <div class="map-place" data-place-id="${p.id}">
+            <span class="mp-num ${p.type === 'side' ? 'mp-side' : ''}">${p.label}</span>
+            <div><strong>${p.name}</strong><small>${p.date}</small></div>
+          </div>
+        `).join('');
+        placeListEl.querySelectorAll('.map-place').forEach(el => {
+          el.addEventListener('click', () => {
+            const m = markers.get(el.dataset.placeId);
+            if (m) {
+              map.setView(m.getLatLng(), Math.max(map.getZoom(), 11), { animate: true });
+              m.openPopup();
+            }
+          });
+        });
+      }
+
+      function setView(view) {
+        document.querySelectorAll('.map-tab').forEach(t => {
+          t.classList.toggle('active', t.dataset.mapView === view);
+        });
+
+        markerLayer.clearLayers();
+        flightLayer.clearLayers();
+        driveLayer.clearLayers();
+
+        places.filter(p => p.views.includes(view)).forEach(p => {
+          markerLayer.addLayer(markers.get(p.id));
+        });
+        flightLines.filter(f => f.views.includes(view)).forEach(f => flightLayer.addLayer(f.layer));
+        driveLines.filter(d => d.views.includes(view)).forEach(d => driveLayer.addLayer(d.layer));
+
+        map.fitBounds(viewBounds[view], { padding: [36, 36], maxZoom: view === 'all' ? 4 : 10 });
+        renderPlaceList(view);
+      }
+
+      document.querySelectorAll('.map-tab').forEach(tab => {
+        tab.addEventListener('click', () => setView(tab.dataset.mapView));
+      });
+
+      setTimeout(() => { map.invalidateSize(); setView('all'); }, 120);
+      window.addEventListener('resize', () => map.invalidateSize());
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+"""Flight sale monitor package."""
